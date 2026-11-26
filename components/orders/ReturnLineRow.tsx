@@ -37,7 +37,7 @@ export default function ReturnLineRow({ line, qty, onChange }: Props) {
       </View>
       {loose ? (
         <TouchableOpacity onPress={() => onChange(qty ? 0 : line.qty)} hitSlop={8}>
-          <Ionicons name={qty ? "checkbox" : "square-outline"} size={24} color={colors.primary} />
+          <Ionicons name={qty ? "checkbox" : "square-outline"} size={24} color={colors.primaryInk} />
         </TouchableOpacity>
       ) : (
         <View style={styles.stepper}>

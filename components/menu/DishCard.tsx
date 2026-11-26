@@ -95,11 +95,11 @@ function DishCard({ dish, qty, onAdd, onRemove }: DishCardProps) {
         {/* Stepper — "Add" until there is one in the basket */}
         {qty === 0 ? (
           <TouchableOpacity
-            style={[styles.addBtn, { borderColor: colors.primary, backgroundColor: colors.card }]}
+            style={[styles.addBtn, { borderColor: colors.primaryInk, backgroundColor: colors.card }]}
             onPress={() => onAdd(dish)}
             activeOpacity={0.85}
           >
-            <Text style={[styles.addText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]}>
+            <Text style={[styles.addText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]}>
               Add
             </Text>
           </TouchableOpacity>

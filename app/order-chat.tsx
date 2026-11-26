@@ -181,7 +181,7 @@ export default function OrderChatScreen() {
         >
           {loading ? (
             <View style={styles.center}>
-              <ActivityIndicator color={colors.primary} />
+              <ActivityIndicator color={colors.primaryInk} />
             </View>
           ) : (
             <FlatList

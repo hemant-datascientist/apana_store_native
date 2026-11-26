@@ -36,7 +36,7 @@ export default function CheckoutPriceBreakdown({
 
       {/* ── Card title ── */}
       <View style={styles.titleRow}>
-        <Ionicons name="receipt-outline" size={16} color={colors.primary} />
+        <Ionicons name="receipt-outline" size={16} color={colors.primaryInk} />
         <Text style={[styles.cardTitle, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
           Price Details
         </Text>
@@ -99,7 +99,7 @@ export default function CheckoutPriceBreakdown({
         <Text style={[styles.totalLabel, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.md }]}>
           Total Payable
         </Text>
-        <Text style={[styles.totalValue, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xl }]}>
+        <Text style={[styles.totalValue, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xl }]}>
           {total == null ? "—" : rupees(total)}
         </Text>
       </View>

@@ -176,7 +176,7 @@ export default function CategoryProducts() {
       </SafeAreaView>
 
       {loading ? (
-        <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : failed ? (
         <View style={styles.center}>
           <Text style={[styles.note, { color: colors.subText, fontFamily: typography.fontFamily.medium }]}>Couldn't load this category. Pull back and retry.</Text>

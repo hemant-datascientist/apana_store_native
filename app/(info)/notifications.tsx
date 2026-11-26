@@ -95,7 +95,7 @@ export default function NotificationsScreen() {
           {/* Mark all read — only shown when there are unread items */}
           {unreadCount > 0 ? (
             <TouchableOpacity onPress={handleMarkAllRead} activeOpacity={0.75}>
-              <Text style={[styles.markAll, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
+              <Text style={[styles.markAll, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
                 Mark all read
               </Text>
             </TouchableOpacity>
@@ -108,7 +108,7 @@ export default function NotificationsScreen() {
       {/* ── Promotions off switch — saved on the server, which filters (0131) ── */}
       <View style={[styles.prefRow, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         <View style={[styles.prefIcon, { backgroundColor: colors.primary + "14" }]}>
-          <Ionicons name="storefront-outline" size={18} color={colors.primary} />
+          <Ionicons name="storefront-outline" size={18} color={colors.primaryInk} />
         </View>
         <View style={styles.prefText}>
           <Text style={[styles.prefTitle, { color: colors.text, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }]}>
@@ -129,7 +129,7 @@ export default function NotificationsScreen() {
       {/* ── Marketing email opt-in (off until turned on; one-click unsubscribe in every email) ── */}
       <View style={[styles.prefRow, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         <View style={[styles.prefIcon, { backgroundColor: colors.primary + "14" }]}>
-          <Ionicons name="mail-outline" size={18} color={colors.primary} />
+          <Ionicons name="mail-outline" size={18} color={colors.primaryInk} />
         </View>
         <View style={styles.prefText}>
           <Text style={[styles.prefTitle, { color: colors.text, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }]}>

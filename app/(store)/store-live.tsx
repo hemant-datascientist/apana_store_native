@@ -120,7 +120,7 @@ export default function StoreLiveScreen() {
       {/* ── First load ── */}
       {isLoading && !stats && (
         <View style={styles.centerWrap}>
-          <ActivityIndicator size="large" color={colors.primary} />
+          <ActivityIndicator size="large" color={colors.primaryInk} />
           <Text style={[styles.stateText, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.sm }]}>
             Loading live store data…
           </Text>

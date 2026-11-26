@@ -144,7 +144,7 @@ export default function CategoryScreen() {
           ListEmptyComponent={
             <View style={styles.state}>
               {ascLoading
-                ? <ActivityIndicator color={colors.primary} />
+                ? <ActivityIndicator color={colors.primaryInk} />
                 : <Text style={{ color: colors.subText, textAlign: "center" }}>
                     Couldn't load the store classification. Pull to retry.
                   </Text>}
@@ -163,7 +163,7 @@ export default function CategoryScreen() {
           {groups.length === 0 ? (
             <View style={styles.state}>
               {apcLoading
-                ? <ActivityIndicator color={colors.primary} />
+                ? <ActivityIndicator color={colors.primaryInk} />
                 : <Text style={{ color: colors.subText, textAlign: "center" }}>
                     Couldn't load the product classification. Pull to retry.
                   </Text>}

@@ -15,6 +15,9 @@
 //   anything else (mock)            → empty (there is no bundled mock for
 //     real seller inventory; the whole point is that it is real).
 // ============================================================
+// Image addresses load natively (no fetch override): built on the origin actually in use,
+// or a dev phone connected by QR points every photo at a dead built-in host.
+import { effectiveOrigin } from "../lib/backendOverride";
 import type { BusinessHours } from "../lib/storeHours";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -320,8 +323,8 @@ const LOOSE_SEED_PATH_RE = /^assets\//i;
 export function resolveImage(u: string | undefined): string | null {
   if (!u) return null;
   if (/^https?:\/\//i.test(u)) return u;
-  if (LOOSE_SEED_PATH_RE.test(u)) return `${API_ORIGIN}/loose-media/${u}`;
-  return `${API_ORIGIN}${u.startsWith("/") ? "" : "/"}${u}`;
+  if (LOOSE_SEED_PATH_RE.test(u)) return `${effectiveOrigin()}/loose-media/${u}`;
+  return `${effectiveOrigin()}${u.startsWith("/") ? "" : "/"}${u}`;
 }
 
 function toLiveProduct(w: WireProduct): LiveProduct {

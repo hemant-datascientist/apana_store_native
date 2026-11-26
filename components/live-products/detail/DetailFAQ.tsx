@@ -47,13 +47,13 @@ export default function DetailFAQ({
       {/* Header */}
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
-          <Ionicons name="chatbubbles-outline" size={20} color={colors.primary} />
+          <Ionicons name="chatbubbles-outline" size={20} color={colors.primaryInk} />
           <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: typography.fontFamily.bold }]}>
             Frequently Asked Questions
           </Text>
         </View>
         <View style={[styles.badgePill, { backgroundColor: isDark ? "#1E293B" : "#F1F5F9" }]}>
-          <Text style={[styles.badgeText, { color: colors.primary, fontFamily: typography.fontFamily.bold }]}>
+          <Text style={[styles.badgeText, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold }]}>
             From the brand
           </Text>
         </View>
@@ -80,7 +80,7 @@ export default function DetailFAQ({
                 onPress={() => toggleExpand(item.id)}
               >
                 <View style={styles.qTextWrap}>
-                  <Text style={[styles.qIcon, { color: colors.primary, fontFamily: typography.fontFamily.bold }]}>
+                  <Text style={[styles.qIcon, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold }]}>
                     Q.
                   </Text>
                   <Text

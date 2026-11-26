@@ -27,7 +27,8 @@ interface BadgeCfg { label: string; bg: string; fg: string; dot: string; }
 
 const INVENTORY: Record<"live" | "offline", BadgeCfg> = {
   live:    { label: "LIVE INVENTORY",    bg: "#166534", fg: "#FFFFFF", dot: "#4ADE80" },
-  offline: { label: "OFFLINE INVENTORY", bg: "#7F1D1D", fg: "#FFFFFF", dot: "#F87171" },
+  // isLive is the server's VERIFIED flag: same words as the shop list's "Verification pending".
+  offline: { label: "VERIFICATION PENDING", bg: "#78350F", fg: "#FFFFFF", dot: "#FBBF24" },
 };
 
 const OPEN_STATE: Record<StoreOpenState, BadgeCfg> = {
@@ -52,7 +53,7 @@ export default function MapStoreCard({ pin, onGetDirections, onViewStock, onBook
   const tagLabel  = pin.categoryLabel ?? "Apana";
 
   return (
-    <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.primary }]}>
+    <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.primaryInk }]}>
 
       {/* Top: square icon tile + info */}
       <View style={styles.topRow}>
@@ -78,13 +79,21 @@ export default function MapStoreCard({ pin, onGetDirections, onViewStock, onBook
           {/* Row 2: rating · reviews · distance ↔ open badge */}
           <View style={styles.infoRow}>
             <View style={styles.meta}>
-              <Ionicons name="star" size={13} color="#F59E0B" />
-              <Text style={[styles.rating, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
-                {pin.rating}
-              </Text>
-              {pin.reviews != null && (
+              {/* No reviews yet is said in words, as on every other shop card — "★0 · 0 reviews"
+                  reads as a shop rated zero. */}
+              {pin.reviews ? (
+                <>
+                  <Ionicons name="star" size={13} color="#F59E0B" />
+                  <Text style={[styles.rating, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
+                    {pin.rating}
+                  </Text>
+                  <Text numberOfLines={1} style={[styles.dim, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
+                    {"  ·  "}{pin.reviews.toLocaleString("en-IN")} reviews
+                  </Text>
+                </>
+              ) : (
                 <Text numberOfLines={1} style={[styles.dim, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
-                  {"  ·  "}{pin.reviews.toLocaleString("en-IN")} reviews
+                  No reviews yet
                 </Text>
               )}
               <Text numberOfLines={1} style={[styles.dim, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
@@ -98,9 +107,9 @@ export default function MapStoreCard({ pin, onGetDirections, onViewStock, onBook
 
       {/* Full-width action row */}
       <View style={styles.actions}>
-        <Action icon="navigate"      label="Get Directions" onPress={onGetDirections} tint={colors.primary} />
-        <Action icon="cube-outline"  label="View Stock"     onPress={onViewStock}     tint={colors.primary} />
-        <Action icon="car-outline"   label="Book a Ride"    onPress={onBookRide}      tint={colors.primary} />
+        <Action icon="navigate"      label="Get Directions" onPress={onGetDirections} tint={colors.primaryInk} />
+        <Action icon="cube-outline"  label="View Stock"     onPress={onViewStock}     tint={colors.primaryInk} />
+        <Action icon="car-outline"   label="Book a Ride"    onPress={onBookRide}      tint={colors.primaryInk} />
       </View>
     </View>
   );

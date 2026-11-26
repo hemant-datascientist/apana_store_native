@@ -29,7 +29,7 @@ export default function InvoiceGSTBreakup({
 
   function ColHead({ label }: { label: string }) {
     return (
-      <Text style={[styles.colHead, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.ss }]}>
+      <Text style={[styles.colHead, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.ss }]}>
         {label}
       </Text>
     );
@@ -52,8 +52,8 @@ export default function InvoiceGSTBreakup({
 
       {/* ── Title ── */}
       <View style={[styles.titleRow, { borderBottomColor: colors.border, backgroundColor: colors.primary + "10" }]}>
-        <Ionicons name="calculator-outline" size={14} color={colors.primary} />
-        <Text style={[styles.title, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
+        <Ionicons name="calculator-outline" size={14} color={colors.primaryInk} />
+        <Text style={[styles.title, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
           GST Breakup (Inclusive)
         </Text>
       </View>
@@ -83,7 +83,7 @@ export default function InvoiceGSTBreakup({
         >
           {/* GST% — coloured badge */}
           <View style={[styles.gstBadge, { backgroundColor: colors.primary + "18" }]}>
-            <Text style={[styles.gstPct, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.ss }]}>
+            <Text style={[styles.gstPct, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.ss }]}>
               {row.gstPercent}
             </Text>
           </View>
@@ -104,7 +104,7 @@ export default function InvoiceGSTBreakup({
         <Cell val={netCGST}         bold />
         <Cell val={netSGST}         bold />
         <Cell val={netCSEE}         bold />
-        <Text style={[styles.cell, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
+        <Text style={[styles.cell, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
           {netTotal.toFixed(2)}
         </Text>
       </View>

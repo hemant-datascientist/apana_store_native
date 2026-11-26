@@ -401,7 +401,7 @@ export default function CheckoutPaymentScreen() {
           {[
             { icon: "shield-checkmark-outline", color: "#16A34A", text: "256-bit SSL encrypted transaction" },
             { icon: "lock-closed-outline",      color: "#F59E0B", text: "CVV and card data never stored"   },
-            { icon: "checkmark-circle-outline", color: colors.primary, text: "PCI-DSS compliant payment gateway" },
+            { icon: "checkmark-circle-outline", color: colors.primaryInk, text: "PCI-DSS compliant payment gateway" },
           ].map((item, i) => (
             <View key={i} style={styles.securityRow}>
               <Ionicons name={item.icon as any} size={14} color={item.color} />

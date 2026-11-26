@@ -29,21 +29,21 @@ export default function InvoiceItemsTable({
 
       {/* ── Column headers ── */}
       <View style={[styles.headerRow, { backgroundColor: colors.primary + "12", borderBottomColor: colors.border }]}>
-        <Text style={[styles.colParticulars, styles.colHead, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
+        <Text style={[styles.colParticulars, styles.colHead, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
           Particulars
         </Text>
-        <Text style={[styles.colNum, styles.colHead, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
+        <Text style={[styles.colNum, styles.colHead, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
           Qty
         </Text>
         {showMrp ? (
-          <Text style={[styles.colNum, styles.colHead, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
+          <Text style={[styles.colNum, styles.colHead, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
             MRP
           </Text>
         ) : null}
-        <Text style={[styles.colNum, styles.colHead, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
+        <Text style={[styles.colNum, styles.colHead, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
           Rate
         </Text>
-        <Text style={[styles.colNum, styles.colHead, styles.colRight, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
+        <Text style={[styles.colNum, styles.colHead, styles.colRight, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
           Amt
         </Text>
       </View>
@@ -79,7 +79,7 @@ export default function InvoiceItemsTable({
             {/* Undeclared rate → no badge. "GST 0%" would claim zero-rated goods. */}
             {item.gstPercent != null ? (
               <View style={[styles.gstBadge, { backgroundColor: colors.primary + "14" }]}>
-                <Text style={[styles.gstText, { color: colors.primary, fontFamily: typography.fontFamily.regular, fontSize: typography.size.ss }]}>
+                <Text style={[styles.gstText, { color: colors.primaryInk, fontFamily: typography.fontFamily.regular, fontSize: typography.size.ss }]}>
                   GST {item.gstPercent}%
                 </Text>
               </View>

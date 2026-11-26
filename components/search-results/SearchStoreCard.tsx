@@ -118,12 +118,12 @@ export default function SearchStoreCard({ store, onPress, onDirection }: SearchS
           {/* Action buttons — wrap-safe on narrow screens */}
           <View style={styles.actions}>
             <TouchableOpacity
-              style={[styles.btn, styles.btnOutline, { borderColor: colors.primary }]}
+              style={[styles.btn, styles.btnOutline, { borderColor: colors.primaryInk }]}
               onPress={(e) => { e.stopPropagation?.(); onDirection(); }}
               activeOpacity={0.75}
             >
-              <Ionicons name="navigate-outline" size={13} color={colors.primary} />
-              <Text style={[styles.btnText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
+              <Ionicons name="navigate-outline" size={13} color={colors.primaryInk} />
+              <Text style={[styles.btnText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
                 Direction
               </Text>
             </TouchableOpacity>

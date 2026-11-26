@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { UserProfile } from "../../../data/profileData";
 import useTheme from "../../../theme/useTheme";
 import { typography } from "../../../theme/typography";
+import { ACCOUNT_PLACEHOLDER } from "../../../hooks/useCustomerProfile";
 
 interface ProfileHeaderProps {
   user:     UserProfile;
@@ -30,7 +31,7 @@ export default function ProfileHeader({ user, onEdit }: ProfileHeaderProps) {
   const { colors } = useTheme();
   // No name given yet → the name slot held the phone, so it showed twice and the
   // avatar's "initial" was "+". Show the number once and invite a name instead.
-  const hasName = !!user.name && user.name !== user.phone && /\p{L}/u.test(user.name);
+  const hasName = !!user.name && user.name !== user.phone && user.name !== ACCOUNT_PLACEHOLDER && /\p{L}/u.test(user.name);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
@@ -63,12 +64,12 @@ export default function ProfileHeader({ user, onEdit }: ProfileHeaderProps) {
 
       {/* Edit button */}
       <TouchableOpacity
-        style={[styles.editBtn, { borderColor: colors.primary }]}
+        style={[styles.editBtn, { borderColor: colors.primaryInk }]}
         onPress={onEdit}
         activeOpacity={0.7}
       >
-        <Ionicons name="pencil-outline" size={14} color={colors.primary} />
-        <Text style={[styles.editLabel, { color: colors.primary, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
+        <Ionicons name="pencil-outline" size={14} color={colors.primaryInk} />
+        <Text style={[styles.editLabel, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
           Edit
         </Text>
       </TouchableOpacity>

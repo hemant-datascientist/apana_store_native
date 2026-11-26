@@ -98,7 +98,7 @@ export default function DetailClassification({ classCode, familyCode, varietyCod
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={styles.head}>
-        <Ionicons name="pricetags-outline" size={15} color={colors.primary} />
+        <Ionicons name="pricetags-outline" size={15} color={colors.primaryInk} />
         <Text style={[styles.title, { color: colors.text, fontFamily: typography.fontFamily.bold }]}>
           Apana Classification
         </Text>
@@ -119,11 +119,11 @@ export default function DetailClassification({ classCode, familyCode, varietyCod
           {/* Line 2: both codes, left-aligned under the label. */}
           <View style={styles.rCodes}>
             <View style={[styles.codePill, { backgroundColor: colors.background, borderColor: colors.border }]}>
-              <Text style={[styles.code, { color: colors.primary, fontFamily: typography.fontFamily.medium }]}>{r.code}</Text>
+              <Text style={[styles.code, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium }]}>{r.code}</Text>
             </View>
             {r.num ? (
               <View style={[styles.codePill, { backgroundColor: colors.background, borderColor: colors.border }]}>
-                <Text style={[styles.code, { color: colors.primary, fontFamily: typography.fontFamily.medium }]}>{r.num}</Text>
+                <Text style={[styles.code, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium }]}>{r.num}</Text>
               </View>
             ) : null}
           </View>

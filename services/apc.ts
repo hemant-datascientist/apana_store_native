@@ -17,6 +17,9 @@
 // does not expose it (§27.1 legal), and neither does this client.
 // ============================================================
 
+// Image addresses load natively (no fetch override): built on the origin actually in use,
+// or a dev phone connected by QR points every photo at a dead built-in host.
+import { effectiveOrigin } from "../lib/backendOverride";
 const API_MODE = process.env.EXPO_PUBLIC_API_MODE ?? "mock";
 const TOWER_IP = process.env.EXPO_PUBLIC_TOWER_IP ?? "10.153.78.94";
 
@@ -63,7 +66,7 @@ export function nodeImage(n: ApcTreeNode): string | null {
   const u = n.attributes?.image_url;
   if (typeof u !== "string" || !u) return null;
   if (/^https?:\/\//i.test(u)) return u;
-  return `${API_ORIGIN}${u.startsWith("/") ? "" : "/"}${u}`;
+  return `${effectiveOrigin()}${u.startsWith("/") ? "" : "/"}${u}`;
 }
 export function nodeApcCode(n: ApcTreeNode): string | null {
   const c = n.attributes?.apc_code;
@@ -204,7 +207,7 @@ export async function getKind(code: string): Promise<ApcKind> {
 export function familyImage(url: string | null | undefined): string | null {
   if (!url) return null;
   if (/^https?:\/\//i.test(url)) return url;
-  return `${API_ORIGIN}${url.startsWith("/") ? "" : "/"}${url}`;
+  return `${effectiveOrigin()}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
 // Node + its children + ancestor chain (for breadcrumb).
@@ -254,7 +257,7 @@ export function hitImage(h: ApcSearchHit): string | null {
   const u = h.image_url;
   if (!u) return null;
   if (/^https?:\/\//i.test(u)) return u;
-  return `${API_ORIGIN}${u.startsWith("/") ? "" : "/"}${u}`;
+  return `${effectiveOrigin()}${u.startsWith("/") ? "" : "/"}${u}`;
 }
 
 // Glyph fallback: the family's own emoji, else a neutral tile. image wins first.

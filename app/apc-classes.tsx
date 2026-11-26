@@ -59,7 +59,7 @@ export default function ApcClassesScreen() {
       </SafeAreaView>
 
       {loading && !group ? (
-        <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : tiles.length === 0 ? (
         <View style={styles.center}>
           <Text style={[styles.note, { color: colors.subText, fontFamily: typography.fontFamily.medium }]}>No categories here yet.</Text>

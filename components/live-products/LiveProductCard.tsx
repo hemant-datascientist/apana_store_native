@@ -86,7 +86,7 @@ export default function LiveProductCard({ product }: LiveProductCardProps) {
         </View>
 
         {product.dealPrice != null && (
-          <Text style={[styles.dealLine, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]}>
+          <Text style={[styles.dealLine, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]}>
             Deal {rupee(product.dealPrice)} on basket unlock
           </Text>
         )}

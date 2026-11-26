@@ -333,7 +333,7 @@ export default function OrderHistoryScreen() {
             have no orders" are different facts, and collapsing them into one
             empty card is how a tester reports "my order vanished" when they
             were simply logged out or offline. */}
-        {loading && <ActivityIndicator color={colors.primary} style={styles.notice} />}
+        {loading && <ActivityIndicator color={colors.primaryInk} style={styles.notice} />}
 
         {!loading && error && (
           <View style={styles.notice}>
@@ -341,7 +341,7 @@ export default function OrderHistoryScreen() {
               {error}
             </Text>
             <TouchableOpacity onPress={loadOrders} activeOpacity={0.8}>
-              <Text style={[styles.retry, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]}>
+              <Text style={[styles.retry, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]}>
                 Try again
               </Text>
             </TouchableOpacity>

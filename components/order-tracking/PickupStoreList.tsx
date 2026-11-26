@@ -59,7 +59,7 @@ export default function PickupStoreList({
           </Text>
         </View>
         <View style={[styles.countPill, { backgroundColor: colors.primary + "18" }]}>
-          <Text style={[styles.countText, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
+          <Text style={[styles.countText, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
             {visitedIds.size}/{stores.length}
           </Text>
         </View>

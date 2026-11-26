@@ -34,7 +34,13 @@ export function useStoreLiveStats(params: FetchStoreLiveParams): UseStoreLiveSta
 
   const aliveRef = useRef(true);
 
+  // No state and no real city: the endpoint would answer for all of India, and the header
+  // shows that number as if it were local ("Stores Live – 19" for a customer with a blank
+  // city). Skip the count instead of mislabelling one.
+  const noScope = !stateKey && (!city || !city.trim() || city === "Unknown");
+
   const load = useCallback(async () => {
+    if (noScope) { setStats(null); setIsLoading(false); return; }
     try {
       const next = await fetchStoreLiveStats({ stateKey, stateName, city, mockStateTotal });
       if (!aliveRef.current) return;
@@ -48,7 +54,7 @@ export function useStoreLiveStats(params: FetchStoreLiveParams): UseStoreLiveSta
     } finally {
       if (aliveRef.current) setIsLoading(false);
     }
-  }, [stateKey, stateName, city, mockStateTotal]);
+  }, [stateKey, stateName, city, mockStateTotal, noScope]);
 
   useEffect(() => {
     aliveRef.current = true;

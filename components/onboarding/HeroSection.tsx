@@ -44,7 +44,7 @@ export default function HeroSection({ onSkip }: HeroSectionProps) {
         <View style={[styles.logoCircle, {
           shadowColor: GOLD,
         }]}>
-          <Ionicons name="storefront" size={38} color={colors.primary} />
+          <Ionicons name="storefront" size={38} color={colors.primaryInk} />
         </View>
 
         {/* App name */}

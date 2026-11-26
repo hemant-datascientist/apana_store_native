@@ -27,7 +27,7 @@ export default function StoreHoursCard({ hours }: StoreHoursCardProps) {
     }]}>
       {/* ── Header ── */}
       <View style={styles.cardHeader}>
-        <Ionicons name="time-outline" size={18} color={colors.primary} />
+        <Ionicons name="time-outline" size={18} color={colors.primaryInk} />
         <Text style={[styles.cardTitle, {
           color:      colors.text,
           fontFamily: typography.fontFamily.bold,

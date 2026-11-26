@@ -44,7 +44,7 @@ export default function CheckoutCouponField({ customerId, items, subtotal, mode,
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={styles.titleRow}>
-        <Ionicons name="pricetag-outline" size={16} color={colors.primary} />
+        <Ionicons name="pricetag-outline" size={16} color={colors.primaryInk} />
         <Text style={[styles.title, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
           Coupon code
         </Text>

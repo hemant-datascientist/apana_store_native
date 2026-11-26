@@ -18,7 +18,7 @@ export default function OrderAfterSale({ order, busy, onCancel, onRefresh }: {
   const router = useRouter();
   const report = (
     <TouchableOpacity onPress={() => router.push({ pathname: "/ondc-issue", params: { order_id: order.id } })} style={[styles.btn, { borderColor: colors.border }]}>
-      <Text style={[styles.btnText, { color: colors.primary }]}>Report a problem</Text>
+      <Text style={[styles.btnText, { color: colors.primaryInk }]}>Report a problem</Text>
     </TouchableOpacity>
   );
   const [reasons, setReasons] = useState<Array<{ id: string; label: string }>>([]);
@@ -56,7 +56,7 @@ export default function OrderAfterSale({ order, busy, onCancel, onRefresh }: {
       {order.status === "confirmed" ? (
         <View style={styles.row}>
           <TouchableOpacity disabled={busy} onPress={onRefresh} style={[styles.btn, { borderColor: colors.border }]}>
-            {busy ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.btnText, { color: colors.primary }]}>Check status</Text>}
+            {busy ? <ActivityIndicator color={colors.primaryInk} /> : <Text style={[styles.btnText, { color: colors.primaryInk }]}>Check status</Text>}
           </TouchableOpacity>
           {/* Once delivered the goods are here: a return, not a cancellation. */}
           {!order.delivered_at ? (
@@ -76,7 +76,7 @@ export default function OrderAfterSale({ order, busy, onCancel, onRefresh }: {
       {/* The shop's app collects: its own payment page, until it reports the order paid. */}
       {order.payment.collected_by === "BPP" && order.payment.status !== "PAID" && order.payment.uri ? (
         <TouchableOpacity onPress={() => void Linking.openURL(order.payment.uri!)} style={[styles.btn, { borderColor: colors.border }]}>
-          <Text style={[styles.btnText, { color: colors.primary }]}>Pay the shop</Text>
+          <Text style={[styles.btnText, { color: colors.primaryInk }]}>Pay the shop</Text>
         </TouchableOpacity>
       ) : null}
       {order.payment.collected_by === "BPP" && !order.payment.uri && order.payment.status !== "PAID" ? text("Pay the shop on delivery.", colors.subText) : null}

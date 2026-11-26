@@ -117,7 +117,7 @@ export default function StateView({
 
       {secondaryLabel && onSecondary && (
         <TouchableOpacity style={styles.secondary} onPress={onSecondary} activeOpacity={0.7}>
-          <Text style={[styles.secondaryText, { color: colors.primary }]}>{secondaryLabel}</Text>
+          <Text style={[styles.secondaryText, { color: colors.primaryInk }]}>{secondaryLabel}</Text>
         </TouchableOpacity>
       )}
     </View>

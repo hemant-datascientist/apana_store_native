@@ -32,7 +32,7 @@ export default function FaqSection({ category, openId, onToggle }: FaqSectionPro
       {/* ── Category header ── */}
       <View style={styles.header}>
         <View style={[styles.iconWrap, { backgroundColor: colors.primary + "15" }]}>
-          <Ionicons name={category.icon as any} size={16} color={colors.primary} />
+          <Ionicons name={category.icon as any} size={16} color={colors.primaryInk} />
         </View>
         <Text style={[styles.title, {
           color:      colors.text,

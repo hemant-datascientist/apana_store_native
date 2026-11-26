@@ -28,7 +28,7 @@ function ServiceStoreCard({ store, onPress }: ServiceStoreCardProps) {
       activeOpacity={0.85}
     >
       <View style={[styles.icon, { backgroundColor: colors.primary + "15" }]}>
-        <Ionicons name="construct-outline" size={22} color={colors.primary} />
+        <Ionicons name="construct-outline" size={22} color={colors.primaryInk} />
       </View>
 
       <View style={styles.body}>

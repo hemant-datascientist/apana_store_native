@@ -97,7 +97,7 @@ export default function CartItemRow({ item, storeId, isLast, unlocked, onUpdateQ
             )}
           </>
         ) : (
-          <Text style={[styles.price, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
+          <Text style={[styles.price, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
             {rupees(everydayTot)}
           </Text>
         )}
@@ -139,7 +139,7 @@ export default function CartItemRow({ item, storeId, isLast, unlocked, onUpdateQ
             onPress={() => onUpdateQty(storeId, item.id, +1)}
             activeOpacity={0.7}
           >
-            <Ionicons name="add" size={16} color={colors.primary} />
+            <Ionicons name="add" size={16} color={colors.primaryInk} />
           </TouchableOpacity>
         </View>
       </View>

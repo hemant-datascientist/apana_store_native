@@ -72,7 +72,7 @@ export default function StoreShareSheet({ visible, storeId, storeHandle, storeNa
 
               <View style={styles.actions}>
                 <Action icon="logo-whatsapp" label="WhatsApp" tint="#25D366" onPress={handleWhatsApp} />
-                <Action icon="share-social-outline" label="Share" tint={colors.primary} onPress={handleShare} />
+                <Action icon="share-social-outline" label="Share" tint={colors.primaryInk} onPress={handleShare} />
                 <Action icon="close" label="Close" tint={colors.subText} onPress={onClose} />
               </View>
             </View>

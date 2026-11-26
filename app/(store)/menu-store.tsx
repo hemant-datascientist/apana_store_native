@@ -82,7 +82,7 @@ export default function MenuStoreScreen() {
       />
 
       {loading && detail == null ? (
-        <View style={styles.state}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.state}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : detail == null ? (
         <View style={styles.state}>
           <Ionicons name="restaurant-outline" size={44} color={colors.subText} />

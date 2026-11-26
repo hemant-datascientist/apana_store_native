@@ -40,7 +40,7 @@ export default function StoreTypeScreen() {
       </View>
 
       {loading && !type ? (
-        <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : !type ? (
         <View style={styles.center}>
           <Ionicons name="storefront-outline" size={44} color={colors.subText} />
@@ -58,7 +58,7 @@ export default function StoreTypeScreen() {
             </Text>
             {cls && (
               <View style={[styles.chip, { backgroundColor: colors.primary + "18" }]}>
-                <Text style={[styles.chipText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]}>
+                <Text style={[styles.chipText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]}>
                   {cls.name}
                 </Text>
               </View>

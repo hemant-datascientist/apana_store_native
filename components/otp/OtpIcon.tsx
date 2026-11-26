@@ -25,7 +25,7 @@ export default function OtpIcon({ method }: OtpIconProps) {
       <Ionicons
         name={method === "phone" ? "phone-portrait-outline" : "mail-outline"}
         size={36}
-        color={colors.primary}
+        color={colors.primaryInk}
       />
     </View>
   );

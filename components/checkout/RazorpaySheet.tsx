@@ -100,7 +100,7 @@ export default function RazorpaySheet({ intent, contact = "", onPaid, onCancel }
             return false;
           }}
           startInLoadingState
-          renderLoading={() => <ActivityIndicator style={styles.loading} color={colors.primary} />}
+          renderLoading={() => <ActivityIndicator style={styles.loading} color={colors.primaryInk} />}
         />
       )}
     </Modal>

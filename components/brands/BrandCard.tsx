@@ -36,7 +36,7 @@ export default function BrandCard({ brand, onPress }: BrandCardProps) {
       accessibilityLabel={`${brand.name}, ${plural(brand.productCount, "product")} in ${plural(brand.shopCount, "shop")}`}
     >
       <View style={[styles.circle, { backgroundColor: colors.primary + "18" }]}>
-        <Text style={[styles.initial, { color: colors.primary }]}>
+        <Text style={[styles.initial, { color: colors.primaryInk }]}>
           {brand.name.trim().charAt(0).toUpperCase()}
         </Text>
       </View>

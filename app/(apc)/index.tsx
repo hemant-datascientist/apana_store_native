@@ -97,12 +97,12 @@ export default function ApcBrowserScreen() {
           <Text style={[styles.note, { color: colors.subText, fontFamily: typography.fontFamily.medium, fontSize: typography.size.sm }]}>
             Couldn't load categories. Is the API running?
           </Text>
-          <TouchableOpacity onPress={load} style={[styles.retry, { borderColor: colors.primary }]} activeOpacity={0.7}>
-            <Text style={{ color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }}>Retry</Text>
+          <TouchableOpacity onPress={load} style={[styles.retry, { borderColor: colors.primaryInk }]} activeOpacity={0.7}>
+            <Text style={{ color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }}>Retry</Text>
           </TouchableOpacity>
         </View>
       ) : roots === null ? (
-        <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : searching ? (
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           {results.length === 0 ? (

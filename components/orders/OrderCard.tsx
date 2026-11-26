@@ -64,7 +64,7 @@ export default function OrderCard({ order, onTrack, onReorder, onRate, onMessage
       {/* ── Top row: icon + store info + status badge ── */}
       <View style={styles.topRow}>
         <View style={[styles.storeIcon, { backgroundColor: colors.primary + "15" }]}>
-          <Ionicons name={order.storeIcon as any} size={20} color={colors.primary} />
+          <Ionicons name={order.storeIcon as any} size={20} color={colors.primaryInk} />
         </View>
 
         <View style={styles.storeInfo}>
@@ -129,7 +129,7 @@ export default function OrderCard({ order, onTrack, onReorder, onRate, onMessage
           </Text>
           {order.needsPayment && onPay && (
             <TouchableOpacity onPress={() => onPay(order)} hitSlop={8}>
-              <Text style={{ color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }}>
+              <Text style={{ color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }}>
                 Pay now
               </Text>
             </TouchableOpacity>
@@ -269,7 +269,7 @@ export default function OrderCard({ order, onTrack, onReorder, onRate, onMessage
               activeOpacity={0.8}
               onPress={() => onReorder(order)}
             >
-              <Ionicons name="refresh-outline" size={14} color={colors.primary} />
+              <Ionicons name="refresh-outline" size={14} color={colors.primaryInk} />
               <Text style={[styles.ctaLabel, {
                 color:      colors.primary,
                 fontFamily: typography.fontFamily.semiBold,

@@ -58,7 +58,7 @@ export default function ServiceStoreScreen() {
       />
 
       {loading && detail == null ? (
-        <View style={styles.state}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.state}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : detail == null ? (
         <View style={styles.state}>
           <Ionicons name="storefront-outline" size={44} color={colors.subText} />

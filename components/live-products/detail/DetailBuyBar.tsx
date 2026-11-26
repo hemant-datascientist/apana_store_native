@@ -64,7 +64,7 @@ export default function DetailBuyBar({
         </View>
         {inCartQty > 0 && (
           <TouchableOpacity onPress={onGoToCart} activeOpacity={0.7}>
-            <Text style={[styles.inCart, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]}>
+            <Text style={[styles.inCart, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]}>
               {inCartQty} in cart · View
             </Text>
           </TouchableOpacity>

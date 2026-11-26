@@ -58,7 +58,7 @@ export default function TrackingProgress({ steps, activeStep }: TrackingProgress
                 <Animated.View
                   style={[
                     styles.pulseRing,
-                    { borderColor: colors.primary, transform: [{ scale: pulse }] },
+                    { borderColor: colors.primaryInk, transform: [{ scale: pulse }] },
                   ]}
                 />
               )}

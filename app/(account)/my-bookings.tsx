@@ -79,7 +79,7 @@ export default function MyBookingsScreen() {
           <Ionicons
             name="add-circle-outline"
             size={22}
-            color={colors.primary}
+            color={colors.primaryInk}
             onPress={() => router.push("/service-stores" as any)}
           />
         }
@@ -97,7 +97,7 @@ export default function MyBookingsScreen() {
         ListEmptyComponent={
           <View style={styles.state}>
             {loading ? (
-              <ActivityIndicator color={colors.primary} />
+              <ActivityIndicator color={colors.primaryInk} />
             ) : (
               <>
                 <Ionicons

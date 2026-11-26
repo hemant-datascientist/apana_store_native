@@ -28,7 +28,7 @@ export default function BentoVisualSpecs({ attributes }: BentoVisualSpecsProps) 
   return (
     <View style={styles.container}>
       <View style={styles.headerRow}>
-        <MaterialCommunityIcons name="view-dashboard-variant-outline" size={20} color={colors.primary} />
+        <MaterialCommunityIcons name="view-dashboard-variant-outline" size={20} color={colors.primaryInk} />
         <Text style={[styles.sectionTitle, { color: colors.text }]}>From the Manufacturer</Text>
       </View>
 

@@ -31,7 +31,7 @@ export default function MapSearchRow({ value, onChangeText, mode, onMenu, onScan
     <View style={styles.row}>
       {onMenu && (
         <TouchableOpacity onPress={onMenu} style={styles.sideBtn} activeOpacity={0.8}>
-          <Ionicons name="list-outline" size={20} color={colors.primary} />
+          <Ionicons name="list-outline" size={20} color={colors.primaryInk} />
         </TouchableOpacity>
       )}
 
@@ -55,12 +55,12 @@ export default function MapSearchRow({ value, onChangeText, mode, onMenu, onScan
         )}
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
         <TouchableOpacity onPress={onScan} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Ionicons name="scan-outline" size={17} color={colors.primary} />
+          <Ionicons name="scan-outline" size={17} color={colors.primaryInk} />
         </TouchableOpacity>
       </View>
 
       <TouchableOpacity onPress={onCart} style={styles.sideBtn} activeOpacity={0.8}>
-        <Ionicons name="bag-outline" size={20} color={colors.primary} />
+        <Ionicons name="bag-outline" size={20} color={colors.primaryInk} />
       </TouchableOpacity>
     </View>
   );

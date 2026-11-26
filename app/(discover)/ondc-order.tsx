@@ -64,9 +64,9 @@ export default function OndcOrderScreen() {
           <View key={i.id} style={[styles.item, { borderColor: colors.border, backgroundColor: colors.card }]}>
             <Text style={[styles.itemName, { color: colors.text }]} numberOfLines={2}>{i.name} · ₹{(i.price_paise / 100).toFixed(2)}</Text>
             <View style={styles.stepper}>
-              <TouchableOpacity onPress={() => setQty((q) => ({ ...q, [i.id]: Math.max(0, (q[i.id] ?? 0) - 1) }))}><Ionicons name="remove-circle-outline" size={26} color={colors.primary} /></TouchableOpacity>
+              <TouchableOpacity onPress={() => setQty((q) => ({ ...q, [i.id]: Math.max(0, (q[i.id] ?? 0) - 1) }))}><Ionicons name="remove-circle-outline" size={26} color={colors.primaryInk} /></TouchableOpacity>
               <Text style={[styles.qty, { color: colors.text }]}>{qty[i.id] ?? 0}</Text>
-              <TouchableOpacity onPress={() => setQty((q) => ({ ...q, [i.id]: Math.min(50, (q[i.id] ?? 0) + 1) }))}><Ionicons name="add-circle-outline" size={26} color={colors.primary} /></TouchableOpacity>
+              <TouchableOpacity onPress={() => setQty((q) => ({ ...q, [i.id]: Math.min(50, (q[i.id] ?? 0) + 1) }))}><Ionicons name="add-circle-outline" size={26} color={colors.primaryInk} /></TouchableOpacity>
             </View>
           </View>
         )) : null}

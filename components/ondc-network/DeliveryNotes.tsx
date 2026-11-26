@@ -30,7 +30,7 @@ export default function DeliveryNotes({ order }: { order: NetworkOrder }) {
   return (
     <View style={styles.wrap}>
       {order.delivery_code ? (
-        <Text style={[styles.code, { color: colors.text }]}>Delivery code: <Text style={{ color: colors.primary }}>{order.delivery_code}</Text> — tell this to the delivery person.</Text>
+        <Text style={[styles.code, { color: colors.text }]}>Delivery code: <Text style={{ color: colors.primaryInk }}>{order.delivery_code}</Text> — tell this to the delivery person.</Text>
       ) : null}
       <TextInput
         value={text}
@@ -43,7 +43,7 @@ export default function DeliveryNotes({ order }: { order: NetworkOrder }) {
       />
       <TouchableOpacity disabled={busy || !text.trim()} onPress={() => void send()}
         style={[styles.btn, { borderColor: colors.border, opacity: busy || !text.trim() ? 0.5 : 1 }]}>
-        {busy ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.btnText, { color: colors.primary }]}>Send to the shop</Text>}
+        {busy ? <ActivityIndicator color={colors.primaryInk} /> : <Text style={[styles.btnText, { color: colors.primaryInk }]}>Send to the shop</Text>}
       </TouchableOpacity>
       {note ? <Text style={[styles.small, { color: note.ok ? colors.success : colors.danger }]}>{note.msg}</Text> : null}
     </View>

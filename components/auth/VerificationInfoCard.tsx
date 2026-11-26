@@ -45,7 +45,7 @@ export default function VerificationInfoCard() {
       <View style={styles.labelRow}>
         {/* Step 1 label */}
         <View style={styles.label}>
-          <Ionicons name="phone-portrait-outline" size={13} color={colors.primary} />
+          <Ionicons name="phone-portrait-outline" size={13} color={colors.primaryInk} />
           <Text style={[styles.labelText, {
             color:      colors.primary,
             fontFamily: typography.fontFamily.medium,
@@ -57,7 +57,7 @@ export default function VerificationInfoCard() {
 
         {/* Step 2 label */}
         <View style={styles.label}>
-          <Ionicons name="mail-outline" size={13} color={colors.primary} />
+          <Ionicons name="mail-outline" size={13} color={colors.primaryInk} />
           <Text style={[styles.labelText, {
             color:      colors.primary,
             fontFamily: typography.fontFamily.medium,

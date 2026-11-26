@@ -35,7 +35,7 @@ export default function InvoiceFooter({
 
       {/* ── Thank you note ── */}
       <View style={[styles.thankCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <Ionicons name="heart-outline" size={18} color={colors.primary} />
+        <Ionicons name="heart-outline" size={18} color={colors.primaryInk} />
         <Text style={[styles.thankText, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
           {thankYouNote}
         </Text>
@@ -43,13 +43,13 @@ export default function InvoiceFooter({
 
       {/* ── Apana branding strip ── */}
       <View style={[styles.brandStrip, { backgroundColor: colors.primary + "10", borderColor: colors.primary + "30" }]}>
-        <Text style={[styles.brandText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
+        <Text style={[styles.brandText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
           Powered by
         </Text>
-        <Text style={[styles.brandName, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
+        <Text style={[styles.brandName, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
           Apana Store
         </Text>
-        <Text style={[styles.brandTagline, { color: colors.primary, fontFamily: typography.fontFamily.regular, fontSize: typography.size.ss }]}>
+        <Text style={[styles.brandTagline, { color: colors.primaryInk, fontFamily: typography.fontFamily.regular, fontSize: typography.size.ss }]}>
           Curated Precision
         </Text>
       </View>
@@ -80,7 +80,7 @@ export default function InvoiceFooter({
             Download PDF
           </Text>
           <View style={[styles.soonBadge, { backgroundColor: colors.primary + "20" }]}>
-            <Text style={[styles.soonText, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.ss }]}>
+            <Text style={[styles.soonText, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.ss }]}>
               Soon
             </Text>
           </View>

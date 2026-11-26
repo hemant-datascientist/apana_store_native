@@ -144,7 +144,7 @@ export default function InvoiceScreen() {
       {/* ── Loading state ──────────────────────────────────────── */}
       {loading && (
         <View style={styles.centred}>
-          <ActivityIndicator size="large" color={colors.primary} />
+          <ActivityIndicator size="large" color={colors.primaryInk} />
           <Text style={[styles.loadingText, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.sm }]}>
             Loading invoice…
           </Text>

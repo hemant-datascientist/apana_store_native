@@ -16,6 +16,9 @@
 // Mode gate matches services/liveCatalogService.ts.
 // ============================================================
 
+// Image addresses load natively (no fetch override): built on the origin actually in use,
+// or a dev phone connected by QR points every photo at a dead built-in host.
+import { effectiveOrigin } from "../lib/backendOverride";
 const API_MODE = process.env.EXPO_PUBLIC_API_MODE ?? "mock";
 const TOWER_IP = process.env.EXPO_PUBLIC_TOWER_IP ?? "10.153.78.94";
 const IS_LIVE = API_MODE === "local" || API_MODE === "prod";
@@ -35,8 +38,8 @@ export function resolveMenuImageUrl(path?: string | null): string | null {
   const trimmed = path.trim();
   if (!trimmed) return null;
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  if (trimmed.startsWith("/")) return `${API_ORIGIN}${trimmed}`;
-  return `${API_ORIGIN}/${trimmed}`;
+  if (trimmed.startsWith("/")) return `${effectiveOrigin()}${trimmed}`;
+  return `${effectiveOrigin()}/${trimmed}`;
 }
 
 // ── FE-facing shapes ──────────────────────────────────────────

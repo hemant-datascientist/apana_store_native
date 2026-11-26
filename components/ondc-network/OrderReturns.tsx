@@ -87,7 +87,7 @@ export default function OrderReturns({ order, canReturn }: OrderReturnsProps) {
         <Text style={[styles.small, { color: colors.subText }]}>The shop does not accept returns on these items. Use Report a problem if something arrived damaged or wrong.</Text>
       ) : !open ? (
         <TouchableOpacity onPress={() => setOpen(true)} style={[styles.btn, { borderColor: colors.border }]}>
-          <Text style={[styles.btnText, { color: colors.primary }]}>Return an item</Text>
+          <Text style={[styles.btnText, { color: colors.primaryInk }]}>Return an item</Text>
         </TouchableOpacity>
       ) : (
         <View style={styles.form}>
@@ -106,7 +106,7 @@ export default function OrderReturns({ order, canReturn }: OrderReturnsProps) {
           </View>
           <TouchableOpacity disabled={busy || !item || !reasonId} onPress={() => void submit()}
             style={[styles.btn, { borderColor: colors.border, opacity: busy || !item || !reasonId ? 0.5 : 1 }]}>
-            {busy ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.btnText, { color: colors.primary }]}>{replace ? "Ask for a replacement" : "Send return request"}</Text>}
+            {busy ? <ActivityIndicator color={colors.primaryInk} /> : <Text style={[styles.btnText, { color: colors.primaryInk }]}>{replace ? "Ask for a replacement" : "Send return request"}</Text>}
           </TouchableOpacity>
         </View>
       )}

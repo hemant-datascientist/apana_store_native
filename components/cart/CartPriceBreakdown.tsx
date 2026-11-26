@@ -88,7 +88,7 @@ export default function CartPriceBreakdown({
         <Text style={[styles.totalLabel, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.md }]}>
           Total Payable
         </Text>
-        <Text style={[styles.totalValue, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.lg }]}>
+        <Text style={[styles.totalValue, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.lg }]}>
           {total == null ? "—" : rupees(total)}
         </Text>
       </View>

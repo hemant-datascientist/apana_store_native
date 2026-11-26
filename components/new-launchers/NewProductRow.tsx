@@ -39,7 +39,7 @@ export default function NewProductRow({ product, onPress }: NewProductRowProps) 
         <Image source={{ uri: product.image }} style={styles.img} resizeMode="cover" />
       ) : (
         <View style={[styles.img, styles.imgFallback, { backgroundColor: colors.primary + "14" }]}>
-          <Ionicons name="cube-outline" size={20} color={colors.primary} />
+          <Ionicons name="cube-outline" size={20} color={colors.primaryInk} />
         </View>
       )}
 

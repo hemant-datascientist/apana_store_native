@@ -13,7 +13,7 @@
 //   <QRShareButton
 //     filePath={qrFilePath}
 //     dialogTitle={`Share QR for "${name}"`}
-//     color={colors.primary}
+//     color={colors.primaryInk}
 //   />
 // ============================================================
 

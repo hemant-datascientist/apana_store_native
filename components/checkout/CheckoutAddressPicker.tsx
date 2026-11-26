@@ -86,7 +86,7 @@ export default function CheckoutAddressPicker({
 
         {/* Selected checkmark */}
         {isSelected && (
-          <Ionicons name="checkmark-circle" size={20} color={colors.primary} />
+          <Ionicons name="checkmark-circle" size={20} color={colors.primaryInk} />
         )}
       </TouchableOpacity>
     );
@@ -139,8 +139,8 @@ export default function CheckoutAddressPicker({
           onPress={handleAddNew}
           activeOpacity={0.8}
         >
-          <Ionicons name="add-circle-outline" size={18} color={colors.primary} />
-          <Text style={[styles.addBtnText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }]}>
+          <Ionicons name="add-circle-outline" size={18} color={colors.primaryInk} />
+          <Text style={[styles.addBtnText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }]}>
             Add New Address
           </Text>
         </TouchableOpacity>

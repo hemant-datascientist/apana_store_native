@@ -71,7 +71,7 @@ export default function LiveProductsScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator color={colors.primary} />
+          <ActivityIndicator color={colors.primaryInk} />
         </View>
       ) : (
         <FlatList

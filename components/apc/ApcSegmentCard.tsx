@@ -54,8 +54,8 @@ export default function ApcSegmentCard({ node, index = 0 }: ApcSegmentCardProps)
             {node.is_leaf ? "Leaf" : `${kids} subcategories`}
           </Text>
           {isApana && (
-            <View style={[styles.badge, { borderColor: colors.primary }]}>
-              <Text style={[styles.badgeText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>
+            <View style={[styles.badge, { borderColor: colors.primaryInk }]}>
+              <Text style={[styles.badgeText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>
                 APANA
               </Text>
             </View>

@@ -36,7 +36,7 @@ export default function TimerResend({ timer, resending, onResend }: TimerResendP
         // ── Resend link — shown after timer expires ──
         <TouchableOpacity onPress={onResend} disabled={resending} activeOpacity={0.8}>
           {resending ? (
-            <ActivityIndicator size="small" color={colors.primary} />
+            <ActivityIndicator size="small" color={colors.primaryInk} />
           ) : (
             <Text style={[styles.resend, {
               color:      colors.primary,

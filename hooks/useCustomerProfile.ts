@@ -17,6 +17,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
+/** Shown when nobody is signed in. Not a name: the avatar must not make initials of it. */
+export const ACCOUNT_PLACEHOLDER = "Your account";
+
 const API_MODE = process.env.EXPO_PUBLIC_API_MODE ?? "mock";
 const TOWER_IP = process.env.EXPO_PUBLIC_TOWER_IP ?? "10.153.78.94";
 const IS_LIVE = API_MODE === "local" || API_MODE === "prod";
@@ -162,5 +165,5 @@ export function useCustomerProfile(): ProfileState {
  *  never a stand-in name. */
 export function displayName(p: CustomerProfile | null, fallbackPhone?: string | null): string {
   if (p?.name && p.name.trim().length > 0) return p.name;
-  return p?.phone ?? fallbackPhone ?? "Your account";
+  return p?.phone ?? fallbackPhone ?? ACCOUNT_PLACEHOLDER;
 }

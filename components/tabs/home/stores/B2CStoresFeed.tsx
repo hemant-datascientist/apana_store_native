@@ -119,7 +119,7 @@ export default function B2CStoresFeed() {
         </Text>
       </View>
 
-      {loading && <ActivityIndicator color={colors.primary} style={{ marginVertical: 24 }} />}
+      {loading && <ActivityIndicator color={colors.primaryInk} style={{ marginVertical: 24 }} />}
       {error && (
         <Text style={[styles.emptyText, { color: colors.danger, fontFamily: typography.fontFamily.regular }]}>
           {error}

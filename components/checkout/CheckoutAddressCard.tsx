@@ -27,16 +27,16 @@ export default function CheckoutAddressCard({ address, onChangePress }: Checkout
       {/* ── Section title row ── */}
       <View style={styles.titleRow}>
         <View style={styles.titleLeft}>
-          <Ionicons name="location-outline" size={16} color={colors.primary} />
+          <Ionicons name="location-outline" size={16} color={colors.primaryInk} />
           <Text style={[styles.title, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
             Delivery Address
           </Text>
         </View>
         <TouchableOpacity onPress={onChangePress} activeOpacity={0.7} style={styles.changeBtn}>
-          <Text style={[styles.changeText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
+          <Text style={[styles.changeText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
             Change
           </Text>
-          <Ionicons name="chevron-forward" size={13} color={colors.primary} />
+          <Ionicons name="chevron-forward" size={13} color={colors.primaryInk} />
         </TouchableOpacity>
       </View>
 
@@ -48,8 +48,8 @@ export default function CheckoutAddressCard({ address, onChangePress }: Checkout
 
         {/* Label pill (Home / Work / etc.) */}
         <View style={[styles.labelPill, { backgroundColor: colors.primary + "14" }]}>
-          <Ionicons name={address.icon as any} size={12} color={colors.primary} />
-          <Text style={[styles.labelText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>
+          <Ionicons name={address.icon as any} size={12} color={colors.primaryInk} />
+          <Text style={[styles.labelText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>
             {address.label}
           </Text>
         </View>

@@ -33,7 +33,7 @@ export default function ScanLookup({ state, onRetry, onOpenStore }: Props) {
   if (state.status === "loading") {
     return (
       <View style={styles.row}>
-        <ActivityIndicator color={colors.primary} />
+        <ActivityIndicator color={colors.primaryInk} />
         <Text style={text(typography.size.sm, typography.fontFamily.regular, colors.subText)}>Looking it up…</Text>
       </View>
     );
@@ -104,7 +104,7 @@ export default function ScanLookup({ state, onRetry, onOpenStore }: Props) {
           activeOpacity={0.75}
           onPress={() => onOpenStore(s.store_id)}
         >
-          <Ionicons name="storefront-outline" size={16} color={colors.primary} />
+          <Ionicons name="storefront-outline" size={16} color={colors.primaryInk} />
           <View style={{ flex: 1 }}>
             <Text style={text(typography.size.sm, typography.fontFamily.semiBold, colors.text)} numberOfLines={1}>
               {s.store_name}

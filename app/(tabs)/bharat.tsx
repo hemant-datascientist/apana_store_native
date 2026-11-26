@@ -68,7 +68,7 @@ export default function BharatScreen() {
             accessibilityRole="button"
             accessibilityLabel="Open menu"
           >
-            <Ionicons name="menu-outline" size={22} color={colors.primary} />
+            <Ionicons name="menu-outline" size={22} color={colors.primaryInk} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: colors.text }]}>Bharat</Text>
           <View style={styles.headerIcon} />
@@ -82,7 +82,7 @@ export default function BharatScreen() {
         </View>
 
         <View style={[styles.soonPill, { backgroundColor: colors.primary + "18" }]}>
-          <Text style={[styles.soonText, { color: colors.primary }]}>COMING SOON</Text>
+          <Text style={[styles.soonText, { color: colors.primaryInk }]}>COMING SOON</Text>
         </View>
 
         <Text style={[styles.title, { color: colors.text }]}>

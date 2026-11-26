@@ -125,12 +125,12 @@ export default function StoreListCard({ store, onPress, onDirection, onViewItems
           {/* Action buttons */}
           <View style={styles.actions}>
             <TouchableOpacity
-              style={[styles.btn, styles.btnOutline, { borderColor: colors.primary }]}
+              style={[styles.btn, styles.btnOutline, { borderColor: colors.primaryInk }]}
               onPress={() => onDirection(store)}
               activeOpacity={0.75}
             >
-              <Ionicons name="navigate-outline" size={13} color={colors.primary} />
-              <Text style={[styles.btnText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
+              <Ionicons name="navigate-outline" size={13} color={colors.primaryInk} />
+              <Text style={[styles.btnText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
                 Direction
               </Text>
             </TouchableOpacity>

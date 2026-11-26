@@ -43,7 +43,7 @@ export default function DetailStores({ stores }: DetailStoresProps) {
             style={[styles.row, { borderColor: s.isCurrent ? colors.primary : colors.border }]}
           >
             <View style={[styles.icon, { backgroundColor: colors.background }]}>
-              <Ionicons name="storefront-outline" size={18} color={colors.primary} />
+              <Ionicons name="storefront-outline" size={18} color={colors.primaryInk} />
             </View>
 
             <View style={styles.mid}>
@@ -59,7 +59,7 @@ export default function DetailStores({ stores }: DetailStoresProps) {
               </Text>
               <View style={styles.tags}>
                 {s.isCurrent && (
-                  <Text style={[styles.tag, { color: colors.primary, backgroundColor: colors.primary + "18", fontFamily: typography.fontFamily.medium }]}>
+                  <Text style={[styles.tag, { color: colors.primaryInk, backgroundColor: colors.primary + "18", fontFamily: typography.fontFamily.medium }]}>
                     You're here
                   </Text>
                 )}
@@ -76,7 +76,7 @@ export default function DetailStores({ stores }: DetailStoresProps) {
                 {rupee(s.price)}
               </Text>
               {s.dealPrice != null && (
-                <Text style={[styles.deal, { color: colors.primary, fontFamily: typography.fontFamily.medium }]}>
+                <Text style={[styles.deal, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium }]}>
                   deal {rupee(s.dealPrice)}
                 </Text>
               )}

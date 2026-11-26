@@ -40,7 +40,7 @@ export default function ProfileSettingSection({ group, onPress }: ProfileSetting
             >
               {/* Left icon */}
               <View style={[styles.iconWrap, { backgroundColor: colors.primary + "12" }]}>
-                <Ionicons name={item.icon as any} size={18} color={colors.primary} />
+                <Ionicons name={item.icon as any} size={18} color={colors.primaryInk} />
               </View>
 
               {/* Label */}
@@ -50,7 +50,7 @@ export default function ProfileSettingSection({ group, onPress }: ProfileSetting
 
               {/* Optional badge */}
               {item.badge && (
-                <Text style={[styles.badge, { fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
+                <Text style={[styles.badge, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
                   {item.badge}
                 </Text>
               )}

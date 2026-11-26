@@ -33,14 +33,14 @@ export default function AuthTerms({ action = "signing in" }: AuthTermsProps) {
       By {action}, you agree to our{" "}
 
       {/* Terms link */}
-      <Text style={[styles.link, { color: colors.primary }]} onPress={TERMS_URL ? () => openLegal(TERMS_URL) : undefined}>
+      <Text style={[styles.link, { color: colors.primaryInk }]} onPress={TERMS_URL ? () => openLegal(TERMS_URL) : undefined}>
         Terms of Service
       </Text>
 
       {" "}and{" "}
 
       {/* Privacy link */}
-      <Text style={[styles.link, { color: colors.primary }]} onPress={PRIVACY_URL ? () => openLegal(PRIVACY_URL) : undefined}>
+      <Text style={[styles.link, { color: colors.primaryInk }]} onPress={PRIVACY_URL ? () => openLegal(PRIVACY_URL) : undefined}>
         Privacy Policy
       </Text>
     </Text>

@@ -164,7 +164,7 @@ export default function ScannerScreen() {
 
           <View style={styles.permContent}>
             <View style={[styles.permIconWrap, { backgroundColor: colors.primary + "22" }]}>
-              <Ionicons name="camera-outline" size={52} color={colors.primary} />
+              <Ionicons name="camera-outline" size={52} color={colors.primaryInk} />
             </View>
 
             <Text style={[styles.permTitle, { fontFamily: typography.fontFamily.bold, fontSize: typography.size.xl }]}>

@@ -43,7 +43,7 @@ export default function MapProductPicker({ results, onSelect }: MapProductPicker
                 {[p.brand, p.variant].filter(Boolean).join(" · ")} · in {p.availableStoreIds.length} store{p.availableStoreIds.length === 1 ? "" : "s"}
               </Text>
             </View>
-            <Ionicons name="locate-outline" size={16} color={colors.primary} />
+            <Ionicons name="locate-outline" size={16} color={colors.primaryInk} />
           </TouchableOpacity>
         ))}
       </ScrollView>

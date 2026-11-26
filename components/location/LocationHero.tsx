@@ -18,7 +18,7 @@ export default function LocationHero() {
     <View style={styles.wrap}>
       {/* ── Icon circle ── */}
       <View style={[styles.iconCircle, { backgroundColor: colors.primary + "15" }]}>
-        <Ionicons name="location" size={52} color={colors.primary} />
+        <Ionicons name="location" size={52} color={colors.primaryInk} />
       </View>
 
       {/* ── Heading ── */}

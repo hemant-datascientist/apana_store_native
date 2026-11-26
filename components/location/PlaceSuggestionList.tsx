@@ -40,7 +40,7 @@ export default function PlaceSuggestionList({
       {/* ── Loading state ── */}
       {loading && (
         <View style={styles.loadingRow}>
-          <ActivityIndicator size="small" color={colors.primary} />
+          <ActivityIndicator size="small" color={colors.primaryInk} />
         </View>
       )}
 
@@ -56,7 +56,7 @@ export default function PlaceSuggestionList({
           onPress={() => onSelect(s)}
         >
           {/* Pin icon */}
-          <Ionicons name="location-outline" size={16} color={colors.primary} style={styles.pin} />
+          <Ionicons name="location-outline" size={16} color={colors.primaryInk} style={styles.pin} />
 
           {/* Text block */}
           <View style={styles.textBlock}>

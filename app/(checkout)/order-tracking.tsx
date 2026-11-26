@@ -110,12 +110,19 @@ export default function OrderTrackingScreen() {
     catch { return []; }
   }, [storeOrdersJson]);
 
+  // Real order status from the server (moved up: the visited set below reads it).
+  const progress = useOrderProgress(isRealOrder ? serverOrderId : undefined);
+  // The shop marked it collected (server "delivered"). A one-shop pickup is then done even
+  // when the customer never opened the QR screen: the sequence said 0/1 and offered Cancel.
+  const serverCollected = isRealOrder && progress.status === "delivered" && storeOrdersRaw.length === 1;
+
   // ── Parse visited set ───────────────────────────────────────
   const visitedIds = useMemo<Set<string>>(() => {
+    if (serverCollected) return new Set(storeOrdersRaw.map(s => s.storeId));
     if (!visitedJson) return new Set();
     try { return new Set(JSON.parse(visitedJson) as string[]); }
     catch { return new Set(); }
-  }, [visitedJson]);
+  }, [visitedJson, serverCollected, storeOrdersRaw]);
 
   // ── Parse customer-defined sequence (storeId order) ─────────
   // Default sequence = original storeOrders order.
@@ -193,7 +200,6 @@ export default function OrderTrackingScreen() {
   // REAL order state. MOCK_ACTIVE_STEP froze the progress bar at a hardcoded
   // step whatever the shop had actually done; MOCK_PARTNERS put a rider who did
   // not exist beside a map marker that was genuinely moving.
-  const progress = useOrderProgress(isRealOrder ? serverOrderId : undefined);
   // Pickup: tell the shop when the customer is close, so the order is at the counter.
   const { user } = useAuth();
   useCustomerNear(serverOrderId, user?.phone, isRealOrder && mode === "pickup"
@@ -366,17 +372,19 @@ export default function OrderTrackingScreen() {
 
         {/* ── Help row ── */}
         <View style={styles.actionRow}>
+          {/* Cancel only while the shop has not handed anything over: after that it is a return. */}
           <TouchableOpacity
             style={[styles.secondaryBtn, { borderColor: colors.border, backgroundColor: colors.card }]}
             onPress={() => router.push("/help-support")}
             activeOpacity={0.8}
           >
-            <Ionicons name="chatbubble-outline" size={16} color={colors.primary} />
-            <Text style={[styles.secondaryBtnText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }]}>
+            <Ionicons name="chatbubble-outline" size={16} color={colors.primaryInk} />
+            <Text style={[styles.secondaryBtnText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }]}>
               Help
             </Text>
           </TouchableOpacity>
 
+          {!(isRealOrder && ["picked_up", "delivered", "cancelled", "rejected"].includes(progress.status ?? "")) && (
           <TouchableOpacity
             style={[styles.secondaryBtn, { borderColor: colors.danger + "60", backgroundColor: colors.danger + "10" }]}
             onPress={() => router.push("/order-history")}
@@ -387,6 +395,7 @@ export default function OrderTrackingScreen() {
               Cancel Order
             </Text>
           </TouchableOpacity>
+          )}
         </View>
 
         <View style={styles.bottomSpacer} />

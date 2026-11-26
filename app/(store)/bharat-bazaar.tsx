@@ -130,7 +130,7 @@ export default function BharatBazaarScreen() {
 
           {/* Logo / Title */}
           <View style={styles.logoArea}>
-            <Text style={[styles.logoTxt, { color: colors.primary, fontFamily: typography.fontFamily.bold }]}>
+            <Text style={[styles.logoTxt, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold }]}>
               BHARAT
             </Text>
             <Text style={[styles.logoSubTxt, { color: colors.text, fontFamily: typography.fontFamily.medium }]}>
@@ -179,7 +179,7 @@ export default function BharatBazaarScreen() {
               </TouchableOpacity>
             )}
             <TouchableOpacity style={styles.filterTrigger} onPress={openFilters}>
-              <Ionicons name="options-outline" size={18} color={colors.primary} />
+              <Ionicons name="options-outline" size={18} color={colors.primaryInk} />
             </TouchableOpacity>
           </View>
         </View>
@@ -274,7 +274,7 @@ export default function BharatBazaarScreen() {
 
                 {/* 2. Elegant Typography Sourced Details */}
                 <View style={styles.infoContainer}>
-                  <Text style={[styles.brandTxt, { color: colors.primary, fontFamily: typography.fontFamily.medium }]}>
+                  <Text style={[styles.brandTxt, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium }]}>
                     {item.brand}
                   </Text>
                   <Text numberOfLines={1} style={[styles.titleTxt, { color: colors.text, fontFamily: typography.fontFamily.bold }]}>
@@ -371,14 +371,14 @@ export default function BharatBazaarScreen() {
                         key={cat}
                         style={[
                           styles.catSelectCell,
-                          active ? { backgroundColor: colors.primary + "12", borderColor: colors.primary } : { borderColor: colors.border }
+                          active ? { backgroundColor: colors.primary + "12", borderColor: colors.primaryInk } : { borderColor: colors.border }
                         ]}
                         onPress={() => setActiveCategory(cat)}
                       >
                         <Text style={[styles.catSelectTxt, { color: active ? colors.primary : colors.text, fontFamily: typography.fontFamily.medium }]}>
                           {cat}
                         </Text>
-                        {active && <Ionicons name="checkmark-circle" size={16} color={colors.primary} />}
+                        {active && <Ionicons name="checkmark-circle" size={16} color={colors.primaryInk} />}
                       </TouchableOpacity>
                     );
                   })}
@@ -391,7 +391,7 @@ export default function BharatBazaarScreen() {
                   <Text style={[styles.filterHeading, { color: colors.text, fontFamily: typography.fontFamily.bold }]}>
                     Max Price Limit
                   </Text>
-                  <Text style={[styles.filterValueTxt, { color: colors.primary, fontFamily: typography.fontFamily.bold }]}>
+                  <Text style={[styles.filterValueTxt, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold }]}>
                     ₹{priceRange.toLocaleString("en-IN")}
                   </Text>
                 </View>
@@ -399,11 +399,11 @@ export default function BharatBazaarScreen() {
                 <View style={styles.sliderSimulator}>
                   <TouchableOpacity style={styles.sliderTrack} onPress={() => setPriceRange(5000)}>
                     <View style={[styles.sliderFilled, { backgroundColor: colors.primary, width: "30%" }]} />
-                    <View style={[styles.sliderKnob, { left: "30%", borderColor: colors.primary }]} />
+                    <View style={[styles.sliderKnob, { left: "30%", borderColor: colors.primaryInk }]} />
                   </TouchableOpacity>
                   <TouchableOpacity style={styles.sliderTrack} onPress={() => setPriceRange(15000)}>
                     <View style={[styles.sliderFilled, { backgroundColor: colors.primary, width: "80%" }]} />
-                    <View style={[styles.sliderKnob, { left: "80%", borderColor: colors.primary }]} />
+                    <View style={[styles.sliderKnob, { left: "80%", borderColor: colors.primaryInk }]} />
                   </TouchableOpacity>
                 </View>
                 <View style={styles.priceTicks}>
@@ -535,7 +535,7 @@ export default function BharatBazaarScreen() {
                 <View style={styles.modalPriceRow}>
                   <View>
                     <Text style={styles.modalPriceLbl}>Premium Sourced Price</Text>
-                    <Text style={[styles.modalPriceVal, { color: colors.primary, fontFamily: typography.fontFamily.bold }]}>
+                    <Text style={[styles.modalPriceVal, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold }]}>
                       ₹{selectedProduct.price.toLocaleString("en-IN")}
                     </Text>
                   </View>

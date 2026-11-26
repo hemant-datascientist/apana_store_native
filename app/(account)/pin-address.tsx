@@ -32,8 +32,10 @@ import useTheme from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
 import MapplsWebView, { MapplsWebViewHandle } from "../../components/map/MapplsWebView";
 import { createPinAddress } from "../../services/addressService";
+import { friendlyError } from "../../lib/friendlyError";
 import { useAuth } from "../../context/AuthContext";
 import { useLocation } from "../../context/LocationContext";
+import { useLocalSearchParams, useRouter } from "expo-router";
 
 // Pune, as a first frame only. The map jumps to the real GPS fix as soon as
 // permission resolves; this is just something to draw before that lands.
@@ -43,7 +45,12 @@ const PIN_ZOOM = 17;
 export default function PinAddressScreen() {
   const { colors, isDark } = useTheme();
   const { user } = useAuth();
-  const { reloadAddresses } = useLocation();
+  const { reloadAddresses, confirmLocation } = useLocation();
+  const router = useRouter();
+  // select=1: opened from the location step after a place search. Saving the pin makes it
+  // the customer's location and enters the app; otherwise it only adds to the address book.
+  const { select, place } = useLocalSearchParams<{ select?: string; place?: string }>();
+  const selecting = select === "1";
   const customerId = user?.phone ?? "";
   const mapRef = useRef<MapplsWebViewHandle>(null);
 
@@ -106,7 +113,7 @@ export default function PinAddressScreen() {
     }
     setSaving(true);
     try {
-      await createPinAddress(customerId, {
+      const saved = await createPinAddress(customerId, {
         lat: center.lat,
         lng: center.lng,
         door: door.trim(),
@@ -116,16 +123,21 @@ export default function PinAddressScreen() {
       // too, but the checkout picker reads the same context — without this the
       // customer can reach checkout and not see the address they just saved.
       await reloadAddresses();
+      if (selecting) {
+        confirmLocation(saved);
+        router.replace("/(tabs)");
+        return;
+      }
       goBackOr("/(account)/address-book");
     } catch (err) {
       // The server refuses a pin it cannot resolve rather than saving a
       // half-address. Show its reason verbatim — "move the pin slightly and try
       // again" is actionable; a generic "something went wrong" is not.
-      Alert.alert("Could not save", (err as Error)?.message ?? "Try again.");
+      Alert.alert("Could not save", friendlyError(err));
     } finally {
       setSaving(false);
     }
-  }, [customerId, center, door, label]);
+  }, [customerId, center, door, label, selecting, confirmLocation, router]);
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
@@ -135,6 +147,12 @@ export default function PinAddressScreen() {
         </TouchableOpacity>
         <Text style={[styles.title, { color: colors.text }]}>Set delivery location</Text>
       </View>
+      {/* The place they searched: the map starts at their GPS, so say where to drop the pin. */}
+      {selecting && place ? (
+        <Text style={[styles.coords, { color: colors.text, paddingHorizontal: 16, paddingTop: 10 }]}>
+          Move the map so the pin sits on {place}
+        </Text>
+      ) : null}
 
       <View style={styles.mapWrap}>
         <MapplsWebView
@@ -152,7 +170,7 @@ export default function PinAddressScreen() {
             centre of the container, so it never moves and is never under the
             thumb. The map slides beneath it. */}
         <View pointerEvents="none" style={styles.crosshairWrap}>
-          <Ionicons name="location" size={40} color={colors.primary} />
+          <Ionicons name="location" size={40} color={colors.primaryInk} />
           <View style={[styles.crosshairStem, { backgroundColor: colors.primary }]} />
         </View>
 
@@ -161,8 +179,8 @@ export default function PinAddressScreen() {
           style={[styles.gpsBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
         >
           {locating
-            ? <ActivityIndicator size="small" color={colors.primary} />
-            : <Ionicons name="locate" size={20} color={colors.primary} />}
+            ? <ActivityIndicator size="small" color={colors.primaryInk} />
+            : <Ionicons name="locate" size={20} color={colors.primaryInk} />}
         </TouchableOpacity>
 
         {mapFailed && (

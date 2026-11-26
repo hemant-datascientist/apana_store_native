@@ -83,9 +83,9 @@ export default function DetailReviews({ productId, initialRating, initialCount }
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={styles.head}>
         <Text style={[styles.title, { color: colors.text, fontFamily: typography.fontFamily.bold }]}>Ratings & Reviews</Text>
-        <TouchableOpacity onPress={() => setSheet(true)} style={[styles.rateBtn, { borderColor: colors.primary }]}>
-          <Ionicons name="star-outline" size={13} color={colors.primary} />
-          <Text style={[styles.rateBtnTxt, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]}>Rate</Text>
+        <TouchableOpacity onPress={() => setSheet(true)} style={[styles.rateBtn, { borderColor: colors.primaryInk }]}>
+          <Ionicons name="star-outline" size={13} color={colors.primaryInk} />
+          <Text style={[styles.rateBtnTxt, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]}>Rate</Text>
         </TouchableOpacity>
       </View>
 

@@ -35,7 +35,7 @@ export default function ApcBreadcrumb({ ancestors, current }: ApcBreadcrumbProps
       contentContainerStyle={styles.row}
     >
       <TouchableOpacity activeOpacity={0.7} onPress={() => router.push("/(apc)" as any)}>
-        <Text style={[styles.link, { color: colors.primary, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
+        <Text style={[styles.link, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
           Browse
         </Text>
       </TouchableOpacity>
@@ -44,7 +44,7 @@ export default function ApcBreadcrumb({ ancestors, current }: ApcBreadcrumbProps
         <View key={a.code} style={styles.group}>
           {sep(`s-${a.code}`)}
           <TouchableOpacity activeOpacity={0.7} onPress={() => router.push(`/(apc)/${a.code}` as any)}>
-            <Text style={[styles.link, { color: colors.primary, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
+            <Text style={[styles.link, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
               {a.name}
             </Text>
           </TouchableOpacity>

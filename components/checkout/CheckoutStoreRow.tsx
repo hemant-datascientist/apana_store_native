@@ -49,7 +49,7 @@ export default function CheckoutStoreRow({ store, dropLat, dropLng, deliveryFee 
   // A pickup waits only on the shop packing it: the delivery window (shop → door travel + an assumed
   // prep) labelled "Ready in" was a time nobody measured. Shown only from the shop's measured prep.
   const etaText       = store.fulfillment === "pickup"
-    ? (eta?.prep_source === "measured" ? `${etaCfg.label} about ${eta.prep_minutes} min` : null)
+    ? (eta?.prep_source === "measured" ? `${etaCfg.label} about ${Math.max(1, Math.round(eta.prep_minutes))} min` : null) // never "0 min"
     : eta ? `${etaCfg.label} ${eta.min_minutes}–${eta.max_minutes} min` : null;
 
   return (
@@ -106,8 +106,8 @@ export default function CheckoutStoreRow({ store, dropLat, dropLng, deliveryFee 
         {/* ETA chip */}
         {etaText ? (
           <View style={[styles.etaChip, { backgroundColor: colors.background }]}>
-            <Ionicons name="time-outline" size={12} color={colors.primary} />
-            <Text style={[styles.etaText, { color: colors.primary, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
+            <Ionicons name="time-outline" size={12} color={colors.primaryInk} />
+            <Text style={[styles.etaText, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
               {etaText}
             </Text>
           </View>

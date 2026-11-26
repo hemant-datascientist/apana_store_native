@@ -46,7 +46,7 @@ export default function CheckoutPaymentSelector({
           >
             {/* Icon circle */}
             <View style={[styles.iconCircle, { backgroundColor: colors.primary + "18" }]}>
-              <Ionicons name={method.icon as any} size={18} color={colors.primary} />
+              <Ionicons name={method.icon as any} size={18} color={colors.primaryInk} />
             </View>
 
             {/* Label + detail */}

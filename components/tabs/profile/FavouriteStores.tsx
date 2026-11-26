@@ -39,7 +39,7 @@ export default function FavouriteStores({ stores, onViewAll, onPress }: Favourit
           </Text>
         </View>
         <TouchableOpacity onPress={onViewAll} activeOpacity={0.7}>
-          <Text style={[styles.viewAll, { color: colors.primary, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
+          <Text style={[styles.viewAll, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
             View All
           </Text>
         </TouchableOpacity>
@@ -69,7 +69,7 @@ export default function FavouriteStores({ stores, onViewAll, onPress }: Favourit
             >
               {/* Icon circle */}
               <View style={[styles.iconCircle, { backgroundColor: colors.primary + "15" }]}>
-                <Ionicons name="storefront-outline" size={22} color={colors.primary} />
+                <Ionicons name="storefront-outline" size={22} color={colors.primaryInk} />
               </View>
 
               {/* Store info */}

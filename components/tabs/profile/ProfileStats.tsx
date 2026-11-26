@@ -27,7 +27,7 @@ export default function ProfileStats({ stats }: ProfileStatsProps) {
           {i > 0 && <View style={[styles.divider, { backgroundColor: colors.border }]} />}
 
           <View style={styles.stat}>
-            <Ionicons name={stat.icon as any} size={18} color={colors.primary} />
+            <Ionicons name={stat.icon as any} size={18} color={colors.primaryInk} />
             <Text style={[styles.value, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xl }]}>
               {stat.value}
             </Text>

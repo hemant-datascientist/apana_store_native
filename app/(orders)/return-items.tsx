@@ -69,7 +69,7 @@ export default function ReturnItemsScreen() {
         <Text style={T("lg", "semiBold")}>Return items{invoice ? ` · ${invoice}` : ""}</Text>
       </View>
 
-      {!info && !error && <ActivityIndicator style={styles.center} color={colors.primary} />}
+      {!info && !error && <ActivityIndicator style={styles.center} color={colors.primaryInk} />}
       {error && (
         <TouchableOpacity style={styles.center} onPress={load}>
           <Text style={T("sm", "regular", colors.danger)}>{error}</Text>

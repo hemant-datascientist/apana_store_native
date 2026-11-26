@@ -189,7 +189,7 @@ export default function HelpSupportScreen() {
           onPress={handleEmailCta}
         >
           <View style={[styles.ctaIconWrap, { backgroundColor: colors.primary + "20" }]}>
-            <Ionicons name="headset-outline" size={24} color={colors.primary} />
+            <Ionicons name="headset-outline" size={24} color={colors.primaryInk} />
           </View>
 
           <View style={styles.ctaText}>
@@ -209,7 +209,7 @@ export default function HelpSupportScreen() {
             </Text>
           </View>
 
-          <Ionicons name="chevron-forward" size={18} color={colors.primary} />
+          <Ionicons name="chevron-forward" size={18} color={colors.primaryInk} />
         </TouchableOpacity> : null}
 
       </ScrollView>

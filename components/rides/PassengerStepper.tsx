@@ -26,7 +26,7 @@ export default function PassengerStepper({ value, onChange }: PassengerStepperPr
   return (
     <View style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={styles.labelWrap}>
-        <Ionicons name="people-outline" size={17} color={colors.primary} />
+        <Ionicons name="people-outline" size={17} color={colors.primaryInk} />
         <Text style={[styles.label, { color: colors.text, fontFamily: typography.fontFamily.semiBold }]}>
           Passengers
         </Text>

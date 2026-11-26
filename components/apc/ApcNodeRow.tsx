@@ -44,7 +44,7 @@ export default function ApcNodeRow({ node, index = 0 }: ApcNodeRowProps) {
               {node.name}
             </Text>
             {node.source === "apana" && (
-              <Text style={[styles.tag, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>
+              <Text style={[styles.tag, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>
                 APANA
               </Text>
             )}

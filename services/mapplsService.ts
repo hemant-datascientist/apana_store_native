@@ -139,15 +139,27 @@ export async function autosuggest(query: string): Promise<PlaceSuggestion[]> {
     const data        = await res.json();
     const suggestions = (data?.suggestedLocations ?? []) as any[];
 
-    return suggestions.map(s => ({
+    // Mappls ranks without regard to the rest of what was typed: "Devendra Nagar Jalgaon"
+    // put a Raipur Devendra Nagar first. Results naming more of the typed words come first;
+    // ties keep Mappls's order (sort is stable).
+    const words = query.toLowerCase().split(/[\s,]+/).filter(w => w.length > 2);
+    const hits = (x: any) => {
+      const text = `${x.placeName ?? ""} ${x.placeAddress ?? ""}`.toLowerCase();
+      return words.filter(w => text.includes(w)).length;
+    };
+    const ranked = [...suggestions].sort((x, y) => hits(y) - hits(x));
+
+    return ranked.map(s => ({
       eLoc:         s.eLoc            ?? "",
       placeName:    s.placeName       ?? "",
       placeAddress: s.placeAddress    ?? "",
       city:         s.addressTokens?.city    ?? s.city    ?? "",
       state:        s.addressTokens?.state   ?? s.state   ?? "",
       pincode:      s.addressTokens?.pincode ?? s.pincode ?? "",
-      lat:          parseFloat(s.latitude  ?? "0"),
-      lng:          parseFloat(s.longitude ?? "0"),
+      // Mappls autosuggest does not return coordinates: missing stays NaN (= no point,
+      // see isUsablePoint), never 0 — 0,0 is the Atlantic.
+      lat:          parseFloat(s.latitude),
+      lng:          parseFloat(s.longitude),
     }));
   } catch {
     return [];
@@ -179,8 +191,8 @@ export async function geocodeELoc(eLoc: string): Promise<PlaceSuggestion | null>
       city:         r.addressTokens?.city    ?? "",
       state:        r.addressTokens?.state   ?? "",
       pincode:      r.addressTokens?.pincode ?? "",
-      lat:          parseFloat(r.latitude  ?? "0"),
-      lng:          parseFloat(r.longitude ?? "0"),
+      lat:          parseFloat(r.latitude),
+      lng:          parseFloat(r.longitude),
     };
   } catch {
     return null;

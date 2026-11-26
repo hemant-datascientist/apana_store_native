@@ -24,6 +24,7 @@ import * as Location              from "expo-location";
 import { UserAddress, UNSET_ADDRESS } from "../data/addressData";
 import { fetchAddresses, ADDRESSES_LIVE } from "../services/addressService";
 import { useAuth } from "./AuthContext";
+import { isUsablePoint } from "../lib/geo";
 
 // ── Storage keys ──────────────────────────────────────────────
 //
@@ -168,10 +169,8 @@ export function LocationProvider({ children }: { children: ReactNode }) {
         // feed looked broken. A location is only usable if it can actually be
         // used — i.e. it has a finite lat/lng to build an H3 ring around.
         const addr = addrJson ? (JSON.parse(addrJson) as UserAddress) : null;
-        const hasPoint =
-          addr != null &&
-          typeof addr.lat === "number" && Number.isFinite(addr.lat) &&
-          typeof addr.lng === "number" && Number.isFinite(addr.lng);
+        // Inside India, not merely finite: a 0,0 saved by the old search pick must ask again.
+        const hasPoint = addr != null && isUsablePoint(addr.lat, addr.lng);
         if (addr) setSelectedAddressState(addr);
         if (readyStr === "true" && hasPoint) setLocationReadyState(true);
       } catch {
@@ -199,9 +198,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   // Guarded here, at the single writer, rather than at each caller: a caller
   // that forgets is exactly how the flag and the fact drifted apart before.
   function confirmLocation(addr: UserAddress) {
-    const hasPoint =
-      typeof addr.lat === "number" && Number.isFinite(addr.lat) &&
-      typeof addr.lng === "number" && Number.isFinite(addr.lng);
+    const hasPoint = isUsablePoint(addr.lat, addr.lng);
 
     setSelectedAddressState(addr);
     setLocationReadyState(hasPoint);

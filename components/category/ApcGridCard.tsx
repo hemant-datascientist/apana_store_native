@@ -130,8 +130,8 @@ export default function ApcGridCard({ product, qty, onOpen, onAdd, onInc, onDec 
           // 🔴 Loose goods go through the amount picker. A one-tap ADD put
           // "12 × ₹72" in the cart while the server read 12 as 12 PIECES and
           // billed ₹72 — the cart and the bill disagreed.
-          <TouchableOpacity activeOpacity={0.85} onPress={onOpen} style={[styles.addBtn, { borderColor: colors.primary }]}>
-            <Text style={[styles.addText, { color: colors.primary, fontFamily: typography.fontFamily.bold }]}>{product.isLoose ? "Choose" : "Options"}</Text>
+          <TouchableOpacity activeOpacity={0.85} onPress={onOpen} style={[styles.addBtn, { borderColor: colors.primaryInk }]}>
+            <Text style={[styles.addText, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold }]}>{product.isLoose ? "Choose" : "Options"}</Text>
           </TouchableOpacity>
         ) : qty > 0 ? (
           <View style={[styles.stepper, { borderColor: colors.primary, backgroundColor: colors.primary }]}>
@@ -151,8 +151,8 @@ export default function ApcGridCard({ product, qty, onOpen, onAdd, onInc, onDec 
             <Text style={[styles.oosText, { color: colors.subText, fontFamily: typography.fontFamily.semiBold }]}>Shop closed</Text>
           </View>
         ) : (
-          <TouchableOpacity activeOpacity={0.85} onPress={onAdd} style={[styles.addBtn, { borderColor: colors.primary }]}>
-            <Text style={[styles.addText, { color: colors.primary, fontFamily: typography.fontFamily.bold }]}>ADD</Text>
+          <TouchableOpacity activeOpacity={0.85} onPress={onAdd} style={[styles.addBtn, { borderColor: colors.primaryInk }]}>
+            <Text style={[styles.addText, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold }]}>ADD</Text>
           </TouchableOpacity>
         )}
 

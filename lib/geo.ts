@@ -62,3 +62,16 @@ export function movePoint(
     );
   return { lat: φ2 / DEG, lng: λ2 / DEG };
 }
+
+/**
+ * A point the app can actually search from: real numbers, inside India's bounding box.
+ * 🔴 0,0 is the Atlantic. Mappls place search returns no coordinates, and they used to be
+ * read as 0 — a customer who picked "Devendra Nagar, Jalgaon" was stored in the ocean, and
+ * every "near you" feed and the map were measured from there. Anything failing this is
+ * "no location", never a location.
+ */
+export function isUsablePoint(lat: unknown, lng: unknown): lat is number {
+  return typeof lat === "number" && typeof lng === "number"
+    && Number.isFinite(lat) && Number.isFinite(lng)
+    && lat >= 6 && lat <= 37.5 && lng >= 68 && lng <= 97.5;
+}

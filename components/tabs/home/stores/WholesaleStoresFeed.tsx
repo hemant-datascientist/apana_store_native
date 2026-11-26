@@ -91,7 +91,7 @@ export default function WholesaleStoresFeed() {
 
       {/* Honest states: a dead backend must not look like "no wholesalers here",
           and an empty bucket must not be filled with placeholders (§19.8). */}
-      {loading && <ActivityIndicator color={colors.primary} style={{ marginVertical: 24 }} />}
+      {loading && <ActivityIndicator color={colors.primaryInk} style={{ marginVertical: 24 }} />}
       {error && (
         <Text style={[styles.emptyText, { color: colors.danger, fontFamily: typography.fontFamily.regular }]}>
           {error}

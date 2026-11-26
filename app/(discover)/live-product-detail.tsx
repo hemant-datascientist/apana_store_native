@@ -207,7 +207,7 @@ export default function LiveProductDetailScreen() {
       </View>
 
       {loading ? (
-        <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : !p ? (
         <View style={styles.center}>
           <Ionicons name="alert-circle-outline" size={44} color={colors.subText} />
@@ -226,8 +226,8 @@ export default function LiveProductDetailScreen() {
             onPress={() => router.push(`/store-detail?id=${p.store.id}` as never)}
             activeOpacity={0.7}
           >
-            <Ionicons name="storefront-outline" size={14} color={colors.primary} />
-            <Text style={[styles.sellerName, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]} numberOfLines={1}>
+            <Ionicons name="storefront-outline" size={14} color={colors.primaryInk} />
+            <Text style={[styles.sellerName, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]} numberOfLines={1}>
               Sold by {p.store.name}
             </Text>
             <Text style={[styles.sellerState, {

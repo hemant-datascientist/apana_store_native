@@ -76,7 +76,7 @@ export default function ApcNodeScreen() {
           </Text>
         </View>
       ) : !ctx || !node ? (
-        <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.primaryInk} /></View>
       ) : (
         <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
           <ApcBreadcrumb ancestors={ctx.ancestors} current={node.name} />
@@ -87,12 +87,12 @@ export default function ApcNodeScreen() {
               <ApcThumb node={node} size={64} radius={16} emojiSize={34} />
             </View>
             <View style={styles.codeRow}>
-              <Text style={[styles.code, { color: colors.primary, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
+              <Text style={[styles.code, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
                 {node.code}
               </Text>
               {node.source === "apana" && (
-                <View style={[styles.badge, { borderColor: colors.primary }]}>
-                  <Text style={[styles.badgeText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>APANA</Text>
+                <View style={[styles.badge, { borderColor: colors.primaryInk }]}>
+                  <Text style={[styles.badgeText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>APANA</Text>
                 </View>
               )}
             </View>
@@ -108,7 +108,7 @@ export default function ApcNodeScreen() {
           {/* ── Catalog code (bridged grocery node) ── */}
           {nodeApcCode(node) ? (
             <View style={[styles.codeChip, { backgroundColor: colors.primaryLight, borderColor: colors.border }]}>
-              <Text style={[styles.codeChipText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
+              <Text style={[styles.codeChipText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }]}>
                 Catalog code · {nodeApcCode(node)}
               </Text>
             </View>
@@ -147,7 +147,7 @@ export default function ApcNodeScreen() {
             <View style={[styles.leafCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <Text style={[styles.leafText, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.sm }]}>
                 Leaf category — products classify directly here under{" "}
-                <Text style={{ color: colors.primary, fontFamily: typography.fontFamily.semiBold }}>{node.code}</Text>.
+                <Text style={{ color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }}>{node.code}</Text>.
               </Text>
             </View>
           )}

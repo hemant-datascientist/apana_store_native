@@ -36,7 +36,7 @@ export default function OrderEmptyState({ filter }: OrderEmptyStateProps) {
       borderColor:     colors.border,
     }]}>
       <View style={[styles.iconWrap, { backgroundColor: colors.primary + "12" }]}>
-        <Ionicons name={copy.icon as any} size={32} color={colors.primary} />
+        <Ionicons name={copy.icon as any} size={32} color={colors.primaryInk} />
       </View>
 
       <Text style={[styles.title, {

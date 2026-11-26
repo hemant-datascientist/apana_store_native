@@ -24,7 +24,7 @@ type ThemeMode = "system" | "light" | "dark";
 type BrandType = keyof typeof brandColors;
 
 type ThemeType = {
-  colors: typeof lightBaseColors & { primary: string };
+  colors: typeof lightBaseColors & { primary: string; primaryInk: string };
   isDark: boolean;
   themeMode: ThemeMode;
   setThemeMode: (mode: ThemeMode) => void;
@@ -85,7 +85,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Category selection temporarily overrides the brand primary.
   const base    = isDark ? darkBaseColors : lightBaseColors;
   const primary = categoryPrimary ?? brandColors[brand];
-  const colors  = { ...base, primary };
+  // The brand colour as INK: text, icons, outlines and links drawn on the page background.
+  // Deep Apana blue (#0F4C81) all but vanishes on dark navy, so dark mode inks in the
+  // palette's lighter blue. Fills (headers, buttons with white text) keep `primary` —
+  // lightening that made white text on them unreadable.
+  const primaryInk = isDark && !categoryPrimary && brand === "apanaBlue" ? darkBaseColors.blue : primary;
+  const colors  = { ...base, primary, primaryInk };
 
   // Block render until storage is restored (prevents flicker)
   if (!loaded) return null;

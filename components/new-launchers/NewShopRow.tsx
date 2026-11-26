@@ -39,7 +39,7 @@ export default function NewShopRow({ shop, ageLabel, onPress }: NewShopRowProps)
       accessibilityLabel={`${shop.name}, ${shop.category_label}`}
     >
       <View style={[styles.iconWrap, { backgroundColor: colors.primary + "18" }]}>
-        <Ionicons name="storefront-outline" size={22} color={colors.primary} />
+        <Ionicons name="storefront-outline" size={22} color={colors.primaryInk} />
       </View>
 
       <View style={styles.body}>
@@ -68,7 +68,7 @@ export default function NewShopRow({ shop, ageLabel, onPress }: NewShopRowProps)
 
           {distanceKm != null ? (
             <View style={[styles.chip, { backgroundColor: colors.primary + "14" }]}>
-              <Text style={[styles.chipText, { color: colors.primary, fontFamily: typography.fontFamily.medium, fontSize: typography.size.ss }]}>
+              <Text style={[styles.chipText, { color: colors.primaryInk, fontFamily: typography.fontFamily.medium, fontSize: typography.size.ss }]}>
                 {distanceKm} km
               </Text>
             </View>

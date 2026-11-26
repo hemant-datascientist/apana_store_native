@@ -24,7 +24,7 @@ export default function ApcBrowseBanner() {
       onPress={() => router.push("/(apc)" as any)}
     >
       <View style={[styles.icon, { backgroundColor: colors.primaryLight }]}>
-        <Ionicons name="git-network-outline" size={22} color={colors.primary} />
+        <Ionicons name="git-network-outline" size={22} color={colors.primaryInk} />
       </View>
       <View style={styles.textCol}>
         <Text style={[styles.title, { color: colors.text, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.sm }]}>

@@ -62,7 +62,7 @@ export default function LanguageItem({ language, isSelected, onPress }: Language
 
       {/* Checkmark when selected */}
       {isSelected ? (
-        <Ionicons name="checkmark-circle" size={22} color={colors.primary} />
+        <Ionicons name="checkmark-circle" size={22} color={colors.primaryInk} />
       ) : (
         <View style={[styles.emptyCircle, { borderColor: colors.border }]} />
       )}

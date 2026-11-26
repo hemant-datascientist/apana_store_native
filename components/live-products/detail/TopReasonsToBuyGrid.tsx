@@ -50,7 +50,7 @@ export default function TopReasonsToBuyGrid({
     <View style={styles.container}>
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
-          <Ionicons name="ribbon-outline" size={20} color={colors.primary} />
+          <Ionicons name="ribbon-outline" size={20} color={colors.primaryInk} />
           <Text style={[styles.title, { color: colors.text, fontFamily: typography.fontFamily.bold }]}>
             {title}
           </Text>

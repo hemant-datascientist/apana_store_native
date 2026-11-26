@@ -39,7 +39,7 @@ export default function StoreContactCard({ store }: StoreContactCardProps) {
     }]}>
       {/* ── Header ── */}
       <View style={styles.cardHeader}>
-        <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
+        <Ionicons name="information-circle-outline" size={18} color={colors.primaryInk} />
         <Text style={[styles.cardTitle, {
           color:      colors.text,
           fontFamily: typography.fontFamily.bold,
@@ -54,7 +54,7 @@ export default function StoreContactCard({ store }: StoreContactCardProps) {
       {/* ── Address ── */}
       <View style={styles.row}>
         <View style={[styles.iconWrap, { backgroundColor: colors.primary + "12" }]}>
-          <Ionicons name="location-outline" size={16} color={colors.primary} />
+          <Ionicons name="location-outline" size={16} color={colors.primaryInk} />
         </View>
         <Text style={[styles.rowText, {
           color:      colors.subText,

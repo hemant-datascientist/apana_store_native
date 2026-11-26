@@ -107,7 +107,7 @@ export default function AutoRidersScreen() {
         {/* Order-mode banner */}
         {isOrderMode && (
           <View style={[styles.orderBanner, { backgroundColor: colors.primary + "12", borderColor: colors.primary + "30" }]}>
-            <Ionicons name="cube-outline" size={15} color={colors.primary} />
+            <Ionicons name="cube-outline" size={15} color={colors.primaryInk} />
             <Text style={[styles.orderText, { color: colors.text, fontFamily: typography.fontFamily.medium }]}>
               This ride will carry your cart order with you.
             </Text>

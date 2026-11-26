@@ -32,6 +32,7 @@ import useTheme           from "../../theme/useTheme";
 import { typography }     from "../../theme/typography";
 import { useLocation }    from "../../context/LocationContext";
 import { UserAddress } from "../../data/addressData";
+import { isUsablePoint } from "../../lib/geo";
 import {
   autosuggest, reverseGeocode, PlaceSuggestion,
 } from "../../services/mapplsService";
@@ -45,7 +46,7 @@ const DEBOUNCE_MS = 350;
 
 export default function LocationAccessScreen() {
   const router              = useRouter();
-  const { colors }          = useTheme();
+  const { colors, isDark }  = useTheme();
   const { confirmLocation } = useLocation();
 
   const [query,       setQuery]       = useState("");
@@ -112,6 +113,16 @@ export default function LocationAccessScreen() {
 
   // ── Suggestion tapped — build UserAddress from result ─────────
   function handleSelect(s: PlaceSuggestion) {
+    // Mappls search gives a place NAME without coordinates. Saving it would put the
+    // customer at 0,0 (the Atlantic); the pin screen gets the exact point instead, and
+    // saving that pin becomes the location (select mode).
+    if (!isUsablePoint(s.lat, s.lng)) {
+      setSuggestions([]);
+      setQuery("");
+      const place = [s.placeName, s.placeAddress].filter(Boolean).join(", ");
+      router.push({ pathname: "/pin-address", params: { select: "1", place } } as never);
+      return;
+    }
     const addr: UserAddress = {
       id:      s.eLoc || "manual_" + Date.now(),
       label:   s.placeName,
@@ -144,7 +155,7 @@ export default function LocationAccessScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
 
       <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
         <ScrollView

@@ -47,7 +47,8 @@ interface WireNearbyStore {
   lat:          number;
   lng:          number;
   distance_m:   number;
-  is_live:      boolean;
+  is_live:      boolean;   // = VERIFIED (server), not "trading now"
+  is_open?:     boolean;   // trading now: online, hours, holidays (storeOpen.ts)
   rating?:      number;   // AVG of store_reviews (1dp); 0/absent when none
   review_count?: number;  // number of reviews; 0/absent when none
 }
@@ -90,7 +91,9 @@ function fromWire(s: WireNearbyStore): StoreMapPin {
     categoryLabel: s.category_label ?? st.label, // label is BE-owned; colour stays FE (st)
     rating:        s.rating ?? 0,        // real AVG from store_reviews; 0 = no reviews yet (honest §19.8)
     reviews:       s.review_count ?? 0,
-    isOpen:      s.is_live,
+    // Open = the server's open state. is_live is verification: an unverified shop that is
+    // trading read CLOSED on the map while the shop list said OPEN.
+    isOpen:      s.is_open ?? s.is_live,
     isLive:      s.is_live,
     distanceKm:  Math.round((s.distance_m / 1000) * 10) / 10,
     icon:        st.icon,

@@ -99,11 +99,11 @@ export default function LanguageScreen() {
           <Text style={[styles.currentLabel, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
             Currently selected
           </Text>
-          <Text style={[styles.currentName, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.md }]}>
+          <Text style={[styles.currentName, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.md }]}>
             {currentLang.nativeName}
           </Text>
         </View>
-        <Ionicons name="checkmark-circle" size={22} color={colors.primary} style={{ marginLeft: "auto" }} />
+        <Ionicons name="checkmark-circle" size={22} color={colors.primaryInk} style={{ marginLeft: "auto" }} />
       </View>
 
       {/* ── Search bar ── */}

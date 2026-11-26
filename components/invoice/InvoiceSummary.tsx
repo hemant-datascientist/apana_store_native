@@ -72,7 +72,7 @@ export default function InvoiceSummary({
           <Text style={[styles.netLabel, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.md }]}>
             Net Amount
           </Text>
-          <Text style={[styles.netAmt, { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xxl }]}>
+          <Text style={[styles.netAmt, { color: colors.primaryInk, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xxl }]}>
             ₹{netAmount.toFixed(2)}
           </Text>
         </View>
@@ -81,7 +81,7 @@ export default function InvoiceSummary({
       {/* ── Payment details ── */}
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <View style={[styles.sectionHead, { borderBottomColor: colors.border }]}>
-          <Ionicons name="wallet-outline" size={14} color={colors.primary} />
+          <Ionicons name="wallet-outline" size={14} color={colors.primaryInk} />
           <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
             Payment Details
           </Text>

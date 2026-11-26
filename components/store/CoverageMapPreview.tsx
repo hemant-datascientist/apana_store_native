@@ -181,7 +181,7 @@ export default function CoverageMapPreview({
           />
         ) : (
           <View style={styles.loading}>
-            <ActivityIndicator color={colors.primary} />
+            <ActivityIndicator color={colors.primaryInk} />
             <Text style={[styles.loadingText, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
               Finding your location…
             </Text>

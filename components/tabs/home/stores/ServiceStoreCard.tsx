@@ -50,7 +50,7 @@ export default function ServiceStoreCard({ store, onCall, onDirection, onViewInf
 
         {/* ── Thumbnail ── */}
         <View style={[styles.thumb, { backgroundColor: store.bgColor }]}>
-          <Ionicons name={store.icon as any} size={32} color={colors.primary} />
+          <Ionicons name={store.icon as any} size={32} color={colors.primaryInk} />
         </View>
 
         {/* ── Right content ── */}
@@ -100,12 +100,12 @@ export default function ServiceStoreCard({ store, onCall, onDirection, onViewInf
           <View style={styles.actions}>
             {/* Call Now */}
             <TouchableOpacity
-              style={[styles.btn, styles.btnOutline, { borderColor: colors.primary, flex: 1 }]}
+              style={[styles.btn, styles.btnOutline, { borderColor: colors.primaryInk, flex: 1 }]}
               onPress={() => onCall(store)}
               activeOpacity={0.75}
             >
-              <Ionicons name="call-outline" size={12} color={colors.primary} />
-              <Text style={[styles.btnText, { color: colors.primary, fontFamily: typography.fontFamily.semiBold, fontSize: 10 }]}>
+              <Ionicons name="call-outline" size={12} color={colors.primaryInk} />
+              <Text style={[styles.btnText, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: 10 }]}>
                 Call Now
               </Text>
             </TouchableOpacity>

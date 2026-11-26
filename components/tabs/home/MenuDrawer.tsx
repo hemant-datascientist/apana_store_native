@@ -158,7 +158,7 @@ export default function MenuDrawer({ visible, onClose, onSelect }: MenuDrawerPro
           <View style={[styles.header, { backgroundColor: colors.primary }]}>
             <View style={styles.logoRow}>
               <View style={styles.logoCircle}>
-                <Ionicons name="storefront" size={18} color={colors.primary} />
+                <Ionicons name="storefront" size={18} color={colors.primaryInk} />
               </View>
               <View style={styles.logoText}>
                 <Text style={[styles.logoName, { fontFamily: typography.fontFamily.bold, fontSize: typography.size.lg }]}>
@@ -190,7 +190,7 @@ export default function MenuDrawer({ visible, onClose, onSelect }: MenuDrawerPro
               <MenuTile
                 key={item.key}
                 item={item}
-                tint={colors.primary}
+                tint={colors.primaryInk}
                 chipBg={chipBg}
                 surface={surface}
                 border={colors.border}

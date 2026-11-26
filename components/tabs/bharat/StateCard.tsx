@@ -66,7 +66,7 @@ export default function StateCard({ state, primary, liveCount, onPress, preview 
       {/* Stores Live Count */}
       {!(preview && liveCount === undefined) && <View style={styles.liveRow}>
         <View style={[styles.liveDot, { backgroundColor: dotColor }]} />
-        <Text style={[styles.liveCount, { color: colors.primary, fontFamily: typography.fontFamily.semiBold }]}>
+        <Text style={[styles.liveCount, { color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold }]}>
           {shown == null ? "…" : formatCount(shown)} Live
         </Text>
       </View>}

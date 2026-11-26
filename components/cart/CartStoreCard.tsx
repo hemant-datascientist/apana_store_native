@@ -86,7 +86,7 @@ export default function CartStoreCard({
       {/* ── No Apana rider near: an ONDC partner delivers, paid online only ── */}
       {outsidePartner && !deliveryBlock && store.fulfillment !== "pickup" ? (
         <View style={[styles.block, { backgroundColor: colors.background, borderColor: colors.border }]}>
-          <Ionicons name="globe-outline" size={16} color={colors.primary} />
+          <Ionicons name="globe-outline" size={16} color={colors.primaryInk} />
           <Text style={[styles.blockText, { color: colors.text, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
             No Apana rider nearby, so {outsidePartner} (ONDC) delivers this. Online payment only.
           </Text>
@@ -101,7 +101,8 @@ export default function CartStoreCard({
             {deliveryBlock}
           </Text>
           <TouchableOpacity onPress={() => onSetFulfillment(store.id, "pickup")} activeOpacity={0.8}>
-            <Text style={{ color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }}>
+            {/* Underlined body text, not brand blue: blue all but vanished on the dark-mode brown. */}
+            <Text style={{ color: colors.text, textDecorationLine: "underline", fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }}>
               Pickup
             </Text>
           </TouchableOpacity>

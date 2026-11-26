@@ -101,7 +101,7 @@ export default function ServiceStoresFeed() {
       {/* Section label */}
       <View style={styles.sectionRow}>
         <View style={styles.sectionLeft}>
-          <Ionicons name="location-outline" size={16} color={colors.primary} />
+          <Ionicons name="location-outline" size={16} color={colors.primaryInk} />
           <Text style={[styles.sectionLabel, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.base }]}>
             Services Near You
           </Text>
@@ -111,7 +111,7 @@ export default function ServiceStoresFeed() {
         </Text>
       </View>
 
-      {loading && <ActivityIndicator color={colors.primary} style={{ marginVertical: 24 }} />}
+      {loading && <ActivityIndicator color={colors.primaryInk} style={{ marginVertical: 24 }} />}
       {error && (
         <Text style={[styles.emptyText, { color: colors.danger, fontFamily: typography.fontFamily.regular }]}>
           {error}

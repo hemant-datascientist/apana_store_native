@@ -74,7 +74,7 @@ export default function ServiceStoresScreen() {
         ListEmptyComponent={
           <View style={styles.state}>
             {loading ? (
-              <ActivityIndicator color={colors.primary} />
+              <ActivityIndicator color={colors.primaryInk} />
             ) : (
               <>
                 <Ionicons

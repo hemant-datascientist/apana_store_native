@@ -82,7 +82,8 @@ export default function ConnectScreen() {
             </TouchableOpacity>
           </View>
         )}
-        <View style={styles.reticle} pointerEvents="none" />
+        {/* The scan frame only over a live camera: drawn over the permission text it cut it in half. */}
+        {permission?.granted && <View style={styles.reticle} pointerEvents="none" />}
       </View>
 
       <View style={styles.footer}>
@@ -93,7 +94,7 @@ export default function ConnectScreen() {
           Using: {current || "built-in"}
         </Text>
         <TouchableOpacity onPress={resetToBaked}>
-          <Text style={[styles.reset, { color: colors.primary }]}>Reset to built-in URL</Text>
+          <Text style={[styles.reset, { color: colors.primaryInk }]}>Reset to built-in URL</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

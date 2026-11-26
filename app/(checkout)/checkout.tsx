@@ -304,7 +304,7 @@ export default function CheckoutScreen() {
         {/* ── Delivery / pickup note ── */}
         <View style={[styles.noteCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <View style={styles.noteTitleRow}>
-            <Ionicons name="chatbubble-ellipses-outline" size={16} color={colors.primary} />
+            <Ionicons name="chatbubble-ellipses-outline" size={16} color={colors.primaryInk} />
             <Text style={[styles.noteTitle, { color: colors.text, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
               {mode === "pickup" ? "Note to Store" : "Delivery Note"}
             </Text>
@@ -362,7 +362,7 @@ export default function CheckoutScreen() {
         <View style={[styles.trustCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           {[
             { icon: "shield-checkmark-outline", color: "#16A34A",     text: "All orders verified & secured" },
-            { icon: "refresh-outline",          color: colors.primary, text: "Cancel within 2 minutes of placing" },
+            { icon: "refresh-outline",          color: colors.primaryInk, text: "Cancel within 2 minutes of placing" },
             { icon: "lock-closed-outline",      color: "#F59E0B",     text: "100% safe payment — UPI, Card, COD" },
           ].map((tip, i) => (
             <View key={i} style={styles.trustRow}>
@@ -376,8 +376,8 @@ export default function CheckoutScreen() {
 
         <Text style={[styles.terms, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
           By placing this order you agree to Apana Store's{" "}
-          <Text style={{ color: colors.primary }} onPress={TERMS_URL ? () => openLegal(TERMS_URL) : undefined}>Terms of Service</Text> and{" "}
-          <Text style={{ color: colors.primary }} onPress={PRIVACY_URL ? () => openLegal(PRIVACY_URL) : undefined}>Privacy Policy</Text>.
+          <Text style={{ color: colors.primaryInk }} onPress={TERMS_URL ? () => openLegal(TERMS_URL) : undefined}>Terms of Service</Text> and{" "}
+          <Text style={{ color: colors.primaryInk }} onPress={PRIVACY_URL ? () => openLegal(PRIVACY_URL) : undefined}>Privacy Policy</Text>.
         </Text>
 
         <View style={{ height: 100 }} />

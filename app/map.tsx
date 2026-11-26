@@ -21,6 +21,7 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { goBackOr } from "../lib/goBack";
+import { isUsablePoint } from "../lib/geo";
 import useTheme from "../theme/useTheme";
 import { useLocation } from "../context/LocationContext";
 import { useCoverage, COVERAGE_K } from "../context/CoverageContext";
@@ -72,8 +73,8 @@ export default function MapScreen() {
   // phone's GPS only places the blue dot and the locate button: GPS off or indoors used to leave
   // the map on the config default (Pune) while the header said Jalgaon, with no shops on it.
   const device = useDeviceLocation();
-  const chosen = Number.isFinite(selectedAddress.lat) && Number.isFinite(selectedAddress.lng)
-    ? { lat: selectedAddress.lat as number, lng: selectedAddress.lng as number } : null;
+  const chosen = isUsablePoint(selectedAddress.lat, selectedAddress.lng)
+    ? { lat: selectedAddress.lat, lng: selectedAddress.lng as number } : null;
   const center = chosen ?? device.center;
   const { stores: pins }    = useNearbyStores(center, { k: COVERAGE_K[coverage] });
   const liveStats           = useStoreLiveStats({ city: selectedAddress.city, mockStateTotal: STORES_LIVE_COUNT });

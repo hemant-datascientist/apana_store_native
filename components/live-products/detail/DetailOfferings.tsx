@@ -71,8 +71,8 @@ export default function DetailOfferings({ offerings, loading, onSelect }: Props)
                     so say that rather than leaving the space blank. */}
                 {o.is_branded && o.brand ? (
                   <View style={[styles.chip, { backgroundColor: colors.primary + "18" }]}>
-                    <Ionicons name="ribbon-outline" size={11} color={colors.primary} />
-                    <Text style={[styles.chipText, { color: colors.primary }]}>{o.brand}</Text>
+                    <Ionicons name="ribbon-outline" size={11} color={colors.primaryInk} />
+                    <Text style={[styles.chipText, { color: colors.primaryInk }]}>{o.brand}</Text>
                   </View>
                 ) : (
                   <View style={[styles.chip, { backgroundColor: colors.success + "18" }]}>

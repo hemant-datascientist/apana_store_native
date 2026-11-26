@@ -24,7 +24,7 @@ export default function CartEmptyState() {
     <View style={styles.wrap}>
       {/* Icon */}
       <View style={[styles.iconWrap, { backgroundColor: colors.primary + "12" }]}>
-        <Ionicons name="bag-outline" size={56} color={colors.primary} />
+        <Ionicons name="bag-outline" size={56} color={colors.primaryInk} />
       </View>
 
       {/* Copy */}
@@ -39,7 +39,7 @@ export default function CartEmptyState() {
       <View style={styles.tips}>
         {TIPS.map(tip => (
           <View key={tip.icon} style={styles.tip}>
-            <Ionicons name={tip.icon} size={16} color={colors.primary} />
+            <Ionicons name={tip.icon} size={16} color={colors.primaryInk} />
             <Text style={[styles.tipText, { color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
               {tip.text}
             </Text>
