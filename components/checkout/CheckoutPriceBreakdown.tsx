@@ -62,17 +62,19 @@ export default function CheckoutPriceBreakdown({
         /> : null}
 
         {/* ₹5 per shop order — Apana's fee, charged to the customer */}
-        <PriceRow
-          label="Platform Fee"
-          value={rupees(platformFee)}
-          textColor={colors.text}
-          valueColor={colors.subText}
-        />
+        {platformFee > 0 && (
+          <PriceRow
+            label="Platform Fee"
+            value={rupees(platformFee)}
+            textColor={colors.text}
+            valueColor={colors.subText}
+          />
+        )}
 
         {/* GST on Apana's delivery + platform fee — its own line, added on top (0154) */}
         {gst != null && gst > 0 && (
           <PriceRow
-            label="GST on delivery & platform fee"
+            label={hasDelivery ? "GST on delivery & platform fee" : "GST on platform fee"}
             value={rupees(gst)}
             textColor={colors.text}
             valueColor={colors.subText}
@@ -165,7 +167,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems:     "center",
   },
-  priceLabel: {},
+  priceLabel: { flex: 1, marginRight: 12 },
   priceValue: {},
 
   totalRow: {

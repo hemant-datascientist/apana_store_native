@@ -70,6 +70,11 @@ const TYPE_STYLE: Record<string, TypeStyle> = {
 };
 const FALLBACK_STYLE: TypeStyle = { category: "grocery", label: "Apana", icon: "storefront-outline", accentColor: "#0F4C81", iconBg: "#DBEAFE" };
 
+/** A shop-type code as a shopper reads it ("retail" → "Kirana"); a label already shown passes through. */
+export function storeTypeLabel(type: string): string {
+  return TYPE_STYLE[type]?.label ?? type;
+}
+
 // Full §16 ASC code wins (all 69 types light up); else the coarse seller type;
 // else the generic Apana fallback. AscPinStyle and TypeStyle share fields.
 function styleFor(s: WireNearbyStore): TypeStyle {

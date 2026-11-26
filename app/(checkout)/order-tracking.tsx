@@ -419,7 +419,7 @@ export default function OrderTrackingScreen() {
                 Order Complete
               </Text>
               <Text style={[styles.qrBarSub, { fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
-                All {orderedStores.length} stores collected — tap to go home
+                {orderedStores.length === 1 ? "Collected" : `All ${orderedStores.length} stores collected`} — tap to go home
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color="rgba(255,255,255,0.85)" />

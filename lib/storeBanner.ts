@@ -49,6 +49,8 @@ export interface BannerableStore {
   categories:  string[];
   icon:        string;
   bgColor:     string;
+  /** The shop type's DARK colour. A real shop's bgColor is its light icon tint, and white banner text on it is unreadable. */
+  typeColor?:  string;
   distanceKm:  number;     // baseline distance — ranks when there's no GPS pin
   city?:       string;     // shown bottom-left ("" → hidden)
   lat?:        number;
@@ -80,7 +82,7 @@ function toHeroStore(s: BannerableStore): HeroStore {
     city:        s.city ?? "",
     bannerType:  bannerTypeFor(s),
     bgColor:     s.bgColor,
-    accentColor: s.bgColor,
+    accentColor: s.typeColor ?? s.bgColor,
     icon:        s.icon,
     imageUrl:    getStoreHeroImage(s.id),
   };

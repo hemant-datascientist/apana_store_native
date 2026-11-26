@@ -16,6 +16,7 @@ import { typography } from "../../theme/typography";
 import { goBackOr } from "../../lib/goBack";
 import { useAuth } from "../../context/AuthContext";
 import ReturnLineRow from "../../components/orders/ReturnLineRow";
+import StateView from "../../components/ui/StateView";
 import { fetchReturnInfo, requestReturn, type ReturnInfo } from "../../services/returnService";
 
 const STATUS_TEXT = {
@@ -89,7 +90,13 @@ export default function ReturnItemsScreen() {
               {r.note ? <Text style={T("sm", "regular", colors.subText)}>{r.note}</Text> : null}
             </View>
           ) : !info.eligible ? (
-            <Text style={T("md", "medium", colors.subText)}>{info.why_not}</Text>
+            // The server's reason, as a sentence: "This shop does not take returns."
+            <StateView
+              variant="empty"
+              icon="return-down-back-outline"
+              title="This order can't be returned"
+              message={info.why_not ? `${info.why_not.charAt(0).toUpperCase()}${info.why_not.slice(1)}.` : undefined}
+            />
           ) : (
             <>
               <Text style={T("sm", "regular", colors.subText)}>

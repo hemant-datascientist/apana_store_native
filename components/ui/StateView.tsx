@@ -27,6 +27,7 @@ import { View, Text, TouchableOpacity, StyleSheet, type ViewStyle } from "react-
 import { Ionicons } from "@expo/vector-icons";
 import useTheme from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
+import { friendlyError } from "../../lib/friendlyError";
 
 export type StateVariant = "empty" | "error" | "offline" | "notFound";
 
@@ -87,6 +88,10 @@ export default function StateView({
     : variant === "offline" ? colors.warning
     : colors.subText;
 
+  // A caller often passes the raw failure text; "java.net.ConnectException" means nothing to a
+  // shopper, so a transport failure becomes one plain line here, for every screen at once.
+  const shown = message && (variant === "error" || variant === "offline") ? friendlyError(new Error(message)) : message ?? d.message;
+
   const label = actionLabel ?? d.action;
   const showAction = Boolean(label && onAction);
 
@@ -97,7 +102,7 @@ export default function StateView({
       </View>
 
       <Text style={[styles.title, { color: colors.text }]}>{title ?? d.title}</Text>
-      <Text style={[styles.message, { color: colors.subText }]}>{message ?? d.message}</Text>
+      <Text style={[styles.message, { color: colors.subText }]}>{shown}</Text>
 
       {showAction && (
         <TouchableOpacity

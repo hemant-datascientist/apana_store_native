@@ -32,13 +32,15 @@ export default function CartHeader({ totalItems, onClear }: CartHeaderProps) {
         </View>
       </View>
 
-      {/* Clear all — danger token keeps red destructive intent in both themes */}
-      <TouchableOpacity onPress={onClear} activeOpacity={0.7} style={styles.clearBtn}>
-        <Ionicons name="trash-outline" size={18} color={colors.danger} />
-        <Text style={[styles.clearText, { color: colors.danger, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
-          Clear
-        </Text>
-      </TouchableOpacity>
+      {/* Clear all — danger token keeps red destructive intent in both themes. Nothing to clear, no button. */}
+      {totalItems > 0 && (
+        <TouchableOpacity onPress={onClear} activeOpacity={0.7} style={styles.clearBtn}>
+          <Ionicons name="trash-outline" size={18} color={colors.danger} />
+          <Text style={[styles.clearText, { color: colors.danger, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }]}>
+            Clear
+          </Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 }

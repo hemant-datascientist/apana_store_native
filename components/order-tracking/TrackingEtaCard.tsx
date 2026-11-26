@@ -49,7 +49,8 @@ export default function TrackingEtaCard({ mode, minutes, label, orderId, total }
       <View style={styles.topRow}>
         <Animated.View style={[styles.liveDot, { opacity: liveOpacity }]} />
         <Text style={[styles.liveText, { fontFamily: typography.fontFamily.bold, fontSize: typography.size.xs }]}>
-          LIVE TRACKING
+          {/* A pickup has no rider to follow: it is the order's status, not tracking. */}
+          {mode === "pickup" ? "ORDER STATUS" : "LIVE TRACKING"}
         </Text>
 
         {/* Mode badge */}

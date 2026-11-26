@@ -18,6 +18,7 @@ import { CartStore } from "../../data/cartData";
 import { FULFILLMENT_DISPLAY, ETA_CONFIG } from "../../data/checkoutData";
 import { useDeliveryEta } from "../../hooks/useDeliveryEta";
 import { rupees } from "../../lib/money";
+import { storeTypeLabel } from "../../services/nearbyStoresService";
 
 interface CheckoutStoreRowProps {
   store: CartStore;
@@ -45,7 +46,11 @@ export default function CheckoutStoreRow({ store, dropLat, dropLng, deliveryFee 
   // away and one 9 km away — shown as a customer commits.
   const etaCfg        = ETA_CONFIG[store.fulfillment];
   // No routed window → no chip ("Ready in" with nothing after it read as broken).
-  const etaText       = eta ? `${etaCfg.label} ${eta.min_minutes}–${eta.max_minutes} min` : null;
+  // A pickup waits only on the shop packing it: the delivery window (shop → door travel + an assumed
+  // prep) labelled "Ready in" was a time nobody measured. Shown only from the shop's measured prep.
+  const etaText       = store.fulfillment === "pickup"
+    ? (eta?.prep_source === "measured" ? `${etaCfg.label} about ${eta.prep_minutes} min` : null)
+    : eta ? `${etaCfg.label} ${eta.min_minutes}–${eta.max_minutes} min` : null;
 
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -69,7 +74,7 @@ export default function CheckoutStoreRow({ store, dropLat, dropLng, deliveryFee 
           </Text>
           <View style={[styles.typePill, { backgroundColor: store.typeBg }]}>
             <Text style={[styles.typeText, { color: store.typeColor, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.ss }]}>
-              {store.type}
+              {storeTypeLabel(store.type)}
             </Text>
           </View>
         </View>

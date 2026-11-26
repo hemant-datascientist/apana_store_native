@@ -68,7 +68,13 @@ export default function MapScreen() {
   const mapRef             = useRef<MapplsWebViewHandle>(null);
   const pagerRef           = useRef<FlatList<StoreMapPin>>(null);
 
-  const { center, located } = useDeviceLocation();
+  // The map shows the place the customer CHOSE (header, feeds and checkout use it too). The
+  // phone's GPS only places the blue dot and the locate button: GPS off or indoors used to leave
+  // the map on the config default (Pune) while the header said Jalgaon, with no shops on it.
+  const device = useDeviceLocation();
+  const chosen = Number.isFinite(selectedAddress.lat) && Number.isFinite(selectedAddress.lng)
+    ? { lat: selectedAddress.lat as number, lng: selectedAddress.lng as number } : null;
+  const center = chosen ?? device.center;
   const { stores: pins }    = useNearbyStores(center, { k: COVERAGE_K[coverage] });
   const liveStats           = useStoreLiveStats({ city: selectedAddress.city, mockStateTotal: STORES_LIVE_COUNT });
 
@@ -79,8 +85,8 @@ export default function MapScreen() {
   const [productStoreIds, setStoreIds]= useState<string[]>([]);
   const [mapH,            setMapH]    = useState(0);
 
-  // Recenter the live map once a real GPS fix lands.
-  useEffect(() => { if (located) mapRef.current?.panTo(center.lat, center.lng); }, [located, center.lat, center.lng]);
+  // Follow the chosen place; with none, follow the GPS fix once it lands.
+  useEffect(() => { if (chosen || device.located) mapRef.current?.panTo(center.lat, center.lng); }, [chosen != null, device.located, center.lat, center.lng]);
 
   // Visible pins per mode: Products → stores stocking the chosen product;
   // Stores → name search; otherwise all nearby pins. Sorted nearest-first so
@@ -165,7 +171,11 @@ export default function MapScreen() {
     if (product) { setProduct(null); setStoreIds([]); } // editing clears the locked product
   }
 
-  const recenter = () => mapRef.current?.panTo(center.lat, center.lng, 15);
+  // Locate = where the phone is, when it knows; else back to the chosen place.
+  const recenter = () => {
+    const at = device.located ? device.center : center;
+    mapRef.current?.panTo(at.lat, at.lng, 15);
+  };
   const openStore = (id: string) => router.push(`/store-detail?id=${id}` as any);
 
   return (
@@ -201,7 +211,7 @@ export default function MapScreen() {
             markers={markers}
             zoomControl={false}
             showUserDot
-            userLocation={center}
+            userLocation={device.located ? device.center : undefined}
             onMarkerPress={handleMarker}
             isDark={isDark}
           />

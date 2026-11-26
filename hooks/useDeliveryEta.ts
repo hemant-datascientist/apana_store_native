@@ -29,6 +29,8 @@ export interface DeliveryEta {
   distance_meters: number;
   travel_minutes: number;
   prep_minutes: number;
+  /** "measured" = this shop's own median; "assumed" = a flat guess. */
+  prep_source?: "measured" | "assumed";
 }
 
 export function useDeliveryEta(

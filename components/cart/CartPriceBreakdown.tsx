@@ -66,10 +66,11 @@ export default function CartPriceBreakdown({
         labelColor={colors.text}
         valueColor={deliveryTotal === 0 ? "#16A34A" : colors.subText}
       /> : null}
-      <PriceRow label="Platform Fee" value={rupees(platformFee)} labelColor={colors.text} valueColor={colors.subText} />
+      {/* Pickup pays no platform fee (founder 2026-11-21): no row rather than "₹0". */}
+      {platformFee > 0 && <PriceRow label="Platform Fee" value={rupees(platformFee)} labelColor={colors.text} valueColor={colors.subText} />}
       {/* GST on Apana's delivery + platform fee — its own line, added on top (0154) */}
       {gst != null && gst > 0 && (
-        <PriceRow label="GST on delivery & platform fee" value={rupees(gst)} labelColor={colors.text} valueColor={colors.subText} />
+        <PriceRow label={hasDelivery ? "GST on delivery & platform fee" : "GST on platform fee"} value={rupees(gst)} labelColor={colors.text} valueColor={colors.subText} />
       )}
       {discountAmt > 0 && appliedPromo && (
         <PriceRow
@@ -137,7 +138,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems:     "center",
   },
-  rowLabel: {},
+  // A long label wraps beside its amount instead of running into it.
+  rowLabel: { flex: 1, marginRight: 12 },
   rowValue: {},
 
   totalRow: {

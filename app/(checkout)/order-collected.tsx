@@ -56,6 +56,7 @@ export default function OrderCollectedScreen() {
     trackingStoreOrdersJson:  trackingStoreOrdersParam = "",
     trackingVisitedJson:      trackingVisitedParam     = "",
     trackingSequenceJson:     trackingSequenceParam    = "",
+    trackingTotal:            trackingTotalParam       = "",
   } = useLocalSearchParams<{
     orderId?:                  string;
     serverOrderId?:            string;
@@ -67,6 +68,7 @@ export default function OrderCollectedScreen() {
     trackingStoreOrdersJson?:  string;
     trackingVisitedJson?:      string;
     trackingSequenceJson?:     string;
+    trackingTotal?:            string;
   }>();
 
   const mode         = (modeParam ?? "pickup") as FulfillmentMode;
@@ -79,7 +81,7 @@ export default function OrderCollectedScreen() {
   const storeOrderId = storeOrderIdParam ?? null;
   const storeId      = storeIdParam      ?? null;
   const storeName    = storeNameParam    ? decodeURIComponent(storeNameParam) : null;
-  const totalAmt     = parseInt(totalParam ?? "0", 10);
+  const totalAmt     = parseFloat(totalParam ?? "0") || 0; // ₹25.90, not ₹25
 
   const cfg      = COLLECTED_CONFIG[mode];
   const modeCfg  = FULFILLMENT_CONFIG[mode];
@@ -269,7 +271,8 @@ export default function OrderCollectedScreen() {
                   mode: "pickup",
                   orderId,
                   serverOrderId,
-                  total: String(totalAmt),
+                  // The whole order's total, not this shop's share (that made ₹25.90 read ₹20).
+                  total: trackingTotalParam || String(totalAmt),
                   storeOrdersJson: trackingStoreOrdersParam || "[]",
                   visitedJson: JSON.stringify(updatedVisited),
                   sequenceJson: trackingSequenceParam || undefined,

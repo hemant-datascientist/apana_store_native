@@ -18,6 +18,7 @@ import CartFulfillmentSelector from "./CartFulfillmentSelector";
 import CartDiscountBar         from "./CartDiscountBar";
 import CartItemRow             from "./CartItemRow";
 import { rupees } from "../../lib/money";
+import { storeTypeLabel } from "../../services/nearbyStoresService";
 
 interface CartStoreCardProps {
   store:           CartStore;
@@ -53,7 +54,7 @@ export default function CartStoreCard({
           </Text>
           <View style={[styles.typePill, { backgroundColor: store.typeBg }]}>
             <Text style={[styles.typeText, { color: store.typeColor, fontFamily: typography.fontFamily.semiBold, fontSize: 10 }]}>
-              {store.type}
+              {storeTypeLabel(store.type)}
             </Text>
           </View>
         </View>

@@ -80,7 +80,7 @@ export default function OrderQrScreen() {
   }>();
 
   const mode     = (modeParam ?? "delivery") as FulfillmentMode;
-  const totalAmt = parseInt(totalParam ?? "0", 10);
+  const totalAmt = parseFloat(totalParam ?? "0") || 0; // ₹25.90, not ₹25
 
   // Stable order ID — from server param or generated client-side
   const orderId   = useMemo(() => orderIdParam ?? generateOrderId(), [orderIdParam]);
@@ -133,7 +133,9 @@ export default function OrderQrScreen() {
     const ctx = trackingStoreOrdersParam
       ? `&trackingStoreOrdersJson=${encodeURIComponent(trackingStoreOrdersParam)}` +
         `&trackingVisitedJson=${encodeURIComponent(trackingVisitedParam || "[]")}` +
-        (trackingSequenceParam ? `&trackingSequenceJson=${encodeURIComponent(trackingSequenceParam)}` : "")
+        (trackingSequenceParam ? `&trackingSequenceJson=${encodeURIComponent(trackingSequenceParam)}` : "") +
+        // The ORDER's total travels back to tracking; `total` above is this one shop's share.
+        (totalParam ? `&trackingTotal=${encodeURIComponent(totalParam)}` : "")
       : "";
     router.push((base + ctx) as any);
   }
