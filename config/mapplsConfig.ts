@@ -18,9 +18,12 @@
 // ============================================================
 
 // ── Mappls API credentials ────────────────────────────────────
-export const MAPPLS_REST_KEY      = "20e19378c16c46a8092ad0a975d8de55";
-export const MAPPLS_CLIENT_ID     = "96dHZVzsAuvuZ87v_HBxR2f53WY49kNwH7xqC1ut8Qbe1u0sILK9pHiEO7_Fna2jM-gEvRD_D2UYDXvtkLxGww==";
-export const MAPPLS_CLIENT_SECRET = "lrFxI-iSEg9gIZLHW77UKxBNA1DejP3JlQG3qO7CGK7pD1uncZdCJ9X-KQmcKfjKyEB_1ccT0vBapPwJad_7WFb6MV6XlZk7";
+// From the app's .env (gitignored), never written in source: the keys used to sit here and
+// so went to GitHub. ⚠ EXPO_PUBLIC_* values are still baked into the APK — anyone can pull
+// them out of an installed app. The client SECRET belongs on the backend (getToken).
+export const MAPPLS_REST_KEY      = process.env.EXPO_PUBLIC_MAPPLS_REST_KEY ?? "";
+export const MAPPLS_CLIENT_ID     = process.env.EXPO_PUBLIC_MAPPLS_CLIENT_ID ?? "";
+export const MAPPLS_CLIENT_SECRET = process.env.EXPO_PUBLIC_MAPPLS_CLIENT_SECRET ?? "";
 
 // ── Default map centre (Pune, Maharashtra) ────────────────────
 // Overridden by the user's real GPS location once permission is granted.
