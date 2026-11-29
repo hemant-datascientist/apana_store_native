@@ -41,6 +41,7 @@ import { loadOverride }     from "../lib/backendOverride";
 import { initSound }        from "../lib/sound";
 import ErrorBoundary        from "../components/ui/ErrorBoundary";
 import { ToastProvider }    from "../components/ui/Toast";
+import { ScreenViewTracker } from "../components/ScreenViewTracker";
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -76,6 +77,7 @@ export default function RootLayout() {
               change — the rollback message for an action must not vanish
               because the action navigated somewhere. */}
           <ToastProvider>
+          <ScreenViewTracker site="store_app" />
           <Stack
             screenOptions={{
               headerShown: false,
