@@ -80,6 +80,22 @@ export function CategoryDuoIcon({ categoryKey, size = 28 }: { categoryKey: strin
         </Svg>
       );
     case "grocery":
+      return (
+        <Svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+          <Path d="M9 13l4-7M23 13l-4-7" stroke={S} strokeWidth={1.7} strokeLinecap="round" />
+          <Path
+            d="M5 13h22l-2.2 12a2 2 0 0 1-2 1.7H9.2a2 2 0 0 1-2-1.7L5 13Z"
+            fill="#FFFFFF"
+            stroke={S}
+            strokeWidth={1.6}
+            strokeLinejoin="round"
+          />
+          <Path d="M6.2 17h19.6l-.7 4H6.9l-.7-4Z" fill={Y} stroke={S} strokeWidth={1.3} />
+          <Line x1={12} y1={17} x2={12} y2={24} stroke={S} strokeWidth={1.3} strokeLinecap="round" />
+          <Line x1={16} y1={17} x2={16} y2={24} stroke={S} strokeWidth={1.3} strokeLinecap="round" />
+          <Line x1={20} y1={17} x2={20} y2={24} stroke={S} strokeWidth={1.3} strokeLinecap="round" />
+        </Svg>
+      );
     case "food":
       return (
         <Svg width={size} height={size} viewBox="0 0 32 32" fill="none">
