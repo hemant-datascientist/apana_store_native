@@ -82,3 +82,22 @@ export function isSessionUsable(token: string | null | undefined): boolean {
   if (left === null) return true;
   return left > 60;
 }
+
+export async function refreshSession(origin: string, token: string): Promise<string | null> {
+  if (!origin || !token) return null;
+  try {
+    const res = await fetch(`${origin.replace(/\/+$/, "")}/api/auth/refresh`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ token }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { token?: string };
+    return typeof data.token === "string" && data.token.length > 0 ? data.token : null;
+  } catch {
+    return null;
+  }
+}
