@@ -189,12 +189,6 @@ export default function StoreDetailScreen() {
     await openDirections(store.lat, store.lng, store.name);
   }
 
-  // Ride booking removed along with its button (see StoreActionButtons): there
-  // is no ride system — no booking endpoint, no customer flow, and taskBridge
-  // hardcodes every task as a delivery. Kept as a no-op so the prop contract
-  // is unchanged for the day it becomes real.
-  function handleBookRide() {}
-
   // Both of these were Alert popups saying "coming soon" — on the two controls
   // a shopper actually uses to buy something. The catalogue was already loaded
   // by useStoreCatalog on this very screen; nothing was missing but the route.
@@ -305,7 +299,6 @@ export default function StoreDetailScreen() {
         <StoreActionButtons
           store={store}
           onDirections={handleDirections}
-          onBookRide={handleBookRide}
           webUrl={webUrl}
         />
 

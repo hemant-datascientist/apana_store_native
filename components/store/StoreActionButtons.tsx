@@ -1,8 +1,8 @@
 // ============================================================
 // STORE ACTION BUTTONS — Apana Store (Store Detail Component)
 //
-// 4 quick-action tiles: Directions | Book Ride | Call | Website
-// "Book Ride" is the primary filled tile.
+// 3 quick-action tiles: Directions | Call | Website.
+// "Book Ride" removed until a ride system exists (founder 2026-12-03).
 // ============================================================
 
 import React from "react";
@@ -17,14 +17,13 @@ import { StoreDetail } from "../../data/storeDetailData";
 interface StoreActionButtonsProps {
   store:         StoreDetail;
   onDirections:  () => void;
-  onBookRide:    () => void;
-  /** https://<origin>/s/<id> — undefined until EXPO_PUBLIC_STORE_WEB_URL is
-   *  set, or for the bundled demo store (see store-detail.tsx). */
+  /** The shop's public page, <backend origin>/@<handle> (apana_seller_storefront_web).
+   *  Undefined only for the bundled demo store, which has no seller row. */
   webUrl?:       string;
 }
 
 export default function StoreActionButtons({
-  store, onDirections, onBookRide, webUrl,
+  store, onDirections, webUrl,
 }: StoreActionButtonsProps) {
   const { colors } = useTheme();
 
@@ -35,25 +34,9 @@ export default function StoreActionButtons({
     else    Alert.alert("Unavailable", "Cannot open phone dialler.");
   }
 
-  // Ride mode isn't real: no booking endpoint, no customer flow, taskBridge
-  // hardcodes every task as a delivery. Rather than hide the button (which
-  // silently drops ride-mode's presence from the product) or wire it to a
-  // dead-end (which was the earlier defect — an Alert that read as broken),
-  // it stays visible with a SOON badge and says plainly what's missing —
-  // same pattern as the Stock Lens tiles.
-  function handleBookRide() {
-    Alert.alert(
-      "Ride booking — coming soon",
-      "Apana doesn't have a ride system yet. This button will book a ride to this shop once one exists.",
-    );
-    onBookRide();
-  }
-
-  // "Website" opens the real per-seller page once one exists. webUrl is
-  // undefined until EXPO_PUBLIC_STORE_WEB_URL is configured — until then this
-  // stays visible with a SOON badge, same as Book Ride, instead of vanishing
-  // (the earlier defect: opening a mock "https://apanastore.in" for every
-  // shop that never gave one).
+  // "Website" opens the shop's real public page (/@<handle>). Only the bundled
+  // demo store has no page, and shows SOON instead of a mock URL (the earlier
+  // defect: opening "https://apanastore.in" for every shop).
   async function handleWebsite() {
     if (!webUrl) {
       Alert.alert(
@@ -75,14 +58,6 @@ export default function StoreActionButtons({
       primary:   false,
       soon:      false,
       onPress:   onDirections,
-    },
-    {
-      key:       "ride",
-      label:     "Book Ride",
-      icon:      "car-outline",
-      primary:   false,
-      soon:      true,
-      onPress:   handleBookRide,
     },
     {
       key:       "call",
