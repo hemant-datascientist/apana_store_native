@@ -89,7 +89,9 @@ export default function PayStageCard({ pay, orderId, customerId, pickup, onChang
             ? <ActivityIndicator size="small" color={colors.white} />
             : <Ionicons name="lock-closed-outline" size={16} color={colors.white} />}
           <Text style={[styles.btnText, { color: colors.white, fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
-            {paying ? "Paying…" : `Pay now · ${countdown(stage.dueAt, now)} left`}
+            {paying
+              ? "Paying…"
+              : `Pay${pay?.totalCents != null ? ` ₹${(pay.totalCents / 100).toFixed(pay.totalCents % 100 === 0 ? 0 : 2)}` : ""} now · ${countdown(stage.dueAt, now)} left`}
           </Text>
         </TouchableOpacity>
       )}

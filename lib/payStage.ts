@@ -18,6 +18,8 @@ export interface PayStageInput {
   riderSearchUntil: string | null;
   paymentDueAt: string | null;
   confirmedAt: string | null;
+  /** What the customer pays now (paise). It can change after checkout when an ONDC partner carries it. */
+  totalCents?: number;
 }
 
 export type PayStage =
