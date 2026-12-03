@@ -15,6 +15,7 @@
 import { API_BASE_URL } from "./api/client";
 import type { Order, OrderItem, OrderMode, OrderStatus } from "../data/orderHistoryData";
 import { payStage, payStageLine } from "../lib/payStage";
+import { refundLine } from "../lib/refundLine";
 
 const API_MODE = process.env.EXPO_PUBLIC_API_MODE ?? "mock";
 export const ORDERS_LIVE = API_MODE === "local" || API_MODE === "prod";
@@ -48,6 +49,7 @@ interface WireOrder {
   payment_due_at?: string | null;
   confirmed_at?: string | null;
   close_reason?: string | null;
+  refund?: { amount_cents: number; refunded_at: string } | null;
   unread_messages: number | null;
   items: WireItem[];
   created_at: string;
@@ -152,10 +154,17 @@ function toOrder(w: WireOrder): Order {
     needsPayment: stage.kind === "pay_now",
     payDueAt: stage.kind === "pay_now" ? stage.dueAt : undefined,
     stageLine: payStageLine(stage, w.fulfillment === "pickup") ?? undefined,
+    moneyLine: refundLine({
+      status: w.status, paymentMode: w.payment_mode, paymentStatus: w.payment_status,
+      totalCents: w.total_cents, refund: w.refund ?? null,
+    }) ?? undefined,
     paymentMethod:
       w.payment_mode === "cod"
         ? (w.fulfillment === "pickup" ? "Pay at the shop" : "Cash on Delivery")
-        : w.payment_status === "paid" ? "Paid online" : "Online · pay after accept",
+        : w.payment_status === "refunded" ? "Paid online · refunded"
+        : w.payment_status === "paid" ? "Paid online"
+        : w.status === "cancelled" || w.status === "rejected" ? "Online · not charged"
+        : "Online · pay after accept",
   };
 }
 

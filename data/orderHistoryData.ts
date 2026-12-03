@@ -81,6 +81,8 @@ export interface Order {
   payDueAt?: number;
   /** What the order is waiting for before the shop may start, in plain words. */
   stageLine?: string;
+  /** What happened to the money: refunded (amount + date), on its way, or nothing charged. */
+  moneyLine?: string;
 }
 
 // ── Status meta (label + theme key) ──────────────────────────
