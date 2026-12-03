@@ -14,6 +14,7 @@
 
 import React, { RefObject } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { Ionicons }   from "@expo/vector-icons";
 import useTheme       from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
@@ -22,7 +23,7 @@ interface PhoneFormFieldProps {
   value:    string;
   onChange: (text: string) => void;
   error?:   string;
-  inputRef?: RefObject<TextInput | null>;
+  inputRef?: RefObject<TextInputInstance | null>;
   onSubmit?: () => void;
 }
 
@@ -64,7 +65,7 @@ export default function PhoneFormField({ value, onChange, error, inputRef, onSub
 
         {/* Phone number input */}
         <TextInput
-          ref={inputRef as RefObject<TextInput>}
+          ref={inputRef as RefObject<TextInputInstance>}
           style={[styles.input, {
             color:         colors.text,
             fontFamily:    typography.fontFamily.regular,

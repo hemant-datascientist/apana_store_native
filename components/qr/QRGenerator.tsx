@@ -28,6 +28,7 @@
 
 import React, { useRef, useEffect } from "react";
 import { View, Text, StyleSheet }   from "react-native";
+import type { ViewInstance } from "react-native";
 import QRCode          from "react-native-qrcode-svg";
 import { captureRef }  from "react-native-view-shot";
 import * as FileSystem from "expo-file-system/legacy";
@@ -48,7 +49,7 @@ export default function QRGenerator({
   value, cacheKey, label, sublabel, items, onReady, onError,
 }: QRGeneratorProps) {
   // ── Ref on the card View — captureRef screenshots the whole card ──
-  const cardRef = useRef<View>(null);
+  const cardRef = useRef<ViewInstance>(null);
 
   useEffect(() => {
     let cancelled = false;

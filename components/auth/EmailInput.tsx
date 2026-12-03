@@ -14,6 +14,7 @@
 
 import React, { RefObject } from "react";
 import { View, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { Ionicons }   from "@expo/vector-icons";
 import useTheme       from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
@@ -21,7 +22,7 @@ import { typography } from "../../theme/typography";
 interface EmailInputProps {
   value:      string;
   onChange:   (v: string) => void;
-  inputRef?:  RefObject<TextInput | null>;
+  inputRef?:  RefObject<TextInputInstance | null>;
   onSubmit?:  () => void;
   autoFocus?: boolean;
 }

@@ -182,7 +182,7 @@ export default function OrderQrScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={modeCfg.color} />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
 
       {/* QRGenerator — hidden PNG builder for combined share (delivery/ride) */}
       {mode !== "pickup" && combined?.scannable && combined.code && (

@@ -16,6 +16,7 @@ import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, Dimensions, Image
 } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { typography } from "../../../../theme/typography";
 import { HeroStore, BannerType } from "../../../../data/nearbyStoresData";
@@ -39,7 +40,7 @@ const BOTTOM_H   = 34;
 const GAP        = 12;
 
 export default function NearbyHeroBanner({ stores, onPress }: NearbyHeroBannerProps) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [active, setActive] = useState(0);
   const timerRef  = useRef<ReturnType<typeof setInterval> | null>(null);
 

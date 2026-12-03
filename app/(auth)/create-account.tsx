@@ -24,6 +24,7 @@ import {
   KeyboardAvoidingView, Platform, ScrollView,
   StyleSheet, StatusBar, Alert, TextInput,
 } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { useRouter }            from "expo-router";
 import { goBackOr }             from "../../lib/goBack";
 import useTheme                 from "../../theme/useTheme";
@@ -51,8 +52,8 @@ export default function CreateAccountScreen() {
   const [phone,   setPhone]   = useState("");
   const [loading, setLoading] = useState(false);
 
-  const emailRef = useRef<TextInput>(null);
-  const phoneRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const phoneRef = useRef<TextInputInstance>(null);
 
   const nameOk    = isValidName(name);
   const emailOk   = isValidEmail(email);
@@ -102,7 +103,7 @@ export default function CreateAccountScreen() {
       style={[styles.root, { backgroundColor: colors.card }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <AuthHeader title="Create Account" onBack={() => goBackOr("/(auth)/login")} />

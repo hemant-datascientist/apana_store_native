@@ -102,7 +102,7 @@ export default function InvoiceScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
 
       {/* ── Header bar ─────────────────────────────────────────── */}
       <SafeAreaView style={[styles.headerWrap, { backgroundColor: colors.card, borderBottomColor: colors.border }]} edges={["top"]}>

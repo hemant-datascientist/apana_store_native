@@ -86,7 +86,7 @@ export default function StoreQRScreen() {
   if (!permission.granted) {
     return (
       <View style={[styles.root, { alignItems: "center", justifyContent: "center", gap: 20 }]}>
-        <StatusBar barStyle="light-content" backgroundColor="#000" />
+        <StatusBar barStyle="light-content" />
         <Ionicons name="camera-outline" size={52} color="#fff" />
         <Text style={[styles.permText, { fontFamily: typography.fontFamily.semiBold }]}>
           Camera access required
@@ -111,7 +111,7 @@ export default function StoreQRScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Camera ── */}
       <CameraView

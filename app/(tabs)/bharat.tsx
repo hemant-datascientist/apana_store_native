@@ -50,7 +50,7 @@ export default function BharatScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.card} />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
 
       <MenuDrawer
         visible={drawerOpen}

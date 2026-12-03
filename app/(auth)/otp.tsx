@@ -23,8 +23,9 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
   View, KeyboardAvoidingView, Platform, StyleSheet,
   StatusBar, Alert, TextInput,
-  NativeSyntheticEvent, TextInputKeyPressEventData,
+  TextInputKeyPressEvent,
 } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { goBackOr }          from "../../lib/goBack";
 import useTheme              from "../../theme/useTheme";
@@ -88,7 +89,7 @@ export default function OtpScreen() {
   const [resending, setResending] = useState(false);
   const [timer,     setTimer]     = useState(RESEND_COOLDOWN);
 
-  const inputRefs = useRef<Array<TextInput | null>>(Array(OTP_LENGTH).fill(null));
+  const inputRefs = useRef<Array<TextInputInstance | null>>(Array(OTP_LENGTH).fill(null));
   const timerRef  = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const isComplete = digits.every(d => d !== "");
@@ -134,7 +135,7 @@ export default function OtpScreen() {
   }
 
   function handleKeyPress(
-    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    e: TextInputKeyPressEvent,
     index: number,
   ) {
     if (e.nativeEvent.key === "Backspace" && !digits[index] && index > 0) {
@@ -249,7 +250,7 @@ export default function OtpScreen() {
       style={[styles.root, { backgroundColor: colors.card }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <AuthHeader title={headerTitle} onBack={() => goBackOr("/(auth)/login")} />

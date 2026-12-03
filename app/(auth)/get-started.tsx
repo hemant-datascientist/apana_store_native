@@ -15,6 +15,7 @@ import React, { useRef, useState } from "react";
 import {
   View, ScrollView, StyleSheet, StatusBar, Dimensions,
 } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { useRouter }          from "expo-router";
 import useTheme               from "../../theme/useTheme";
 import { useAuth }            from "../../context/AuthContext";
@@ -33,7 +34,7 @@ export default function GetStartedScreen() {
   const { locationReady } = useLocation();
 
   const [slideIdx, setSlideIdx] = useState(0);
-  const scrollRef               = useRef<ScrollView>(null);
+  const scrollRef               = useRef<ScrollViewInstance>(null);
 
   // ── Sync active dot with scroll position ──────────────────────
   function handleSlideChange(e: any) {
@@ -55,7 +56,7 @@ export default function GetStartedScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.card }]}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Dark-blue hero (logo + skip) ── */}
       <HeroSection onSkip={handleSkip} />

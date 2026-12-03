@@ -22,6 +22,7 @@ import {
   StyleSheet, StatusBar, Alert,
   TextInput,
 } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { goBackOr }         from "../../lib/goBack";
 import useTheme             from "../../theme/useTheme";
@@ -71,8 +72,8 @@ export default function LoginScreen() {
   // timeout) — not for a refusal the server itself sent back.
   const [unreachable, setUnreachable] = useState(false);
 
-  const phoneRef = useRef<TextInput>(null);
-  const emailRef = useRef<TextInput>(null);
+  const phoneRef = useRef<TextInputInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
 
   const isPhone  = method === "phone";
   const value    = isPhone ? phone : email;
@@ -130,7 +131,7 @@ export default function LoginScreen() {
       style={[styles.root, { backgroundColor: colors.card }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <AuthHeader title="Sign In" onBack={() => goBackOr("/(auth)/login")} />

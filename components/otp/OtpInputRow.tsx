@@ -19,17 +19,18 @@
 
 import React, { RefObject } from "react";
 import { View, TextInput, StyleSheet } from "react-native";
+import type { TextInputInstance } from "react-native";
 import useTheme       from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
-import { NativeSyntheticEvent, TextInputKeyPressEventData } from "react-native";
+import type { TextInputKeyPressEvent } from "react-native";
 
 const OTP_LENGTH = 6;
 
 interface OtpInputRowProps {
   digits:     string[];
-  inputRefs:  RefObject<Array<TextInput | null>>;
+  inputRefs:  RefObject<Array<TextInputInstance | null>>;
   onChange:   (text: string, index: number) => void;
-  onKeyPress: (e: NativeSyntheticEvent<TextInputKeyPressEventData>, index: number) => void;
+  onKeyPress: (e: TextInputKeyPressEvent, index: number) => void;
   stepKey?:   string;   // changes when register step changes — forces remount
 }
 

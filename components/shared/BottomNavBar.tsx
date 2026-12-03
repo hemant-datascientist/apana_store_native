@@ -21,14 +21,14 @@ import IndiaMapIcon from "./IndiaMapIcon";
 // Minimal shape of the props expo-router's <Tabs tabBar={...}> passes —
 // only the fields this bar reads. Local type avoids a direct
 // @react-navigation/* dependency, which expo-router dropped in SDK 56.
+// 🔴 SDK 58 passes navigateToTab(routeKey) and NO `navigation`: calling
+// navigation.navigate crashed every tab tap after the 2026-12-02 upgrade.
 interface TabBarProps {
   state: {
     index: number;
     routes: { key: string; name: string }[];
   };
-  navigation: {
-    navigate: (name: string) => void;
-  };
+  navigateToTab: (routeKey: string) => void;
 }
 
 // ── Dimensions ────────────────────────────────────────────────
@@ -53,7 +53,7 @@ const TABS: {
 // ── Component ─────────────────────────────────────────────────
 export default function BottomNavBar({
   state,
-  navigation,
+  navigateToTab,
 }: TabBarProps) {
   const { colors } = useTheme();
   const insets     = useSafeAreaInsets();
@@ -79,7 +79,7 @@ export default function BottomNavBar({
           <TouchableOpacity
             key={route.key}
             style={styles.tab}
-            onPress={() => navigation.navigate(route.name)}
+            onPress={() => navigateToTab(route.key)}
             activeOpacity={0.75}
           >
             {/* Icon */}

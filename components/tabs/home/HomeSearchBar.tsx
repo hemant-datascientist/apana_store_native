@@ -17,6 +17,7 @@ import React, { useRef } from "react";
 import {
   View, TextInput, TouchableOpacity, StyleSheet,
 } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { typography } from "../../../theme/typography";
 import { DiscoveryMode } from "../../../data/homeData";
@@ -46,7 +47,7 @@ export default function HomeSearchBar({
   onMenuPress, onMicPress,
   onBellPress, onScanPress, onLocatePress,
 }: HomeSearchBarProps) {
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   const placeholder =
     // Short: the pill is narrow, and with large system text "Search for products" was cut off.

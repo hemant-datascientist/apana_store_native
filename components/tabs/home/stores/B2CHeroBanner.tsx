@@ -13,6 +13,7 @@ import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, Dimensions,
 } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { typography } from "../../../../theme/typography";
 import { B2CPromo } from "../../../../data/b2cStoresData";
@@ -28,7 +29,7 @@ const CARD_H = 130;
 const GAP    = 12;
 
 export default function B2CHeroBanner({ promos, onPress }: B2CHeroBannerProps) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {

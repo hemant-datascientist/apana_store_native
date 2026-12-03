@@ -46,7 +46,7 @@ export default function ProductFinderScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={BRAND_BLUE} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <SafeAreaView style={styles.header} edges={["top"]}>

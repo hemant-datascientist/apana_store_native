@@ -153,7 +153,7 @@ export default function CategoryProducts() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={ACCENT} />
+      <StatusBar barStyle="light-content" />
       <SafeAreaView style={[styles.header, { backgroundColor: ACCENT }]} edges={["top"]}>
         <View style={styles.headerRow}>
           <TouchableOpacity style={styles.backBtn} onPress={() => goBackOr()} activeOpacity={0.7}>

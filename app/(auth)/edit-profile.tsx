@@ -121,7 +121,7 @@ export default function EditProfileScreen() {
       style={[styles.root, { backgroundColor: colors.card }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header with Save shortcut ── */}
       <AuthHeader

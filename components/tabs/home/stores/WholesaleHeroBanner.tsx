@@ -12,6 +12,7 @@ import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, Dimensions,
 } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { typography } from "../../../../theme/typography";
 import { WholesalePromo } from "../../../../data/wholesaleStoresData";
@@ -27,7 +28,7 @@ const CARD_H = 140;
 const GAP    = 12;
 
 export default function WholesaleHeroBanner({ promos, onPress }: WholesaleHeroBannerProps) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {

@@ -181,7 +181,7 @@ export default function MapScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={NAVY} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Navy header ── */}
       <SafeAreaView style={[styles.header, { backgroundColor: NAVY }]} edges={["top"]}>

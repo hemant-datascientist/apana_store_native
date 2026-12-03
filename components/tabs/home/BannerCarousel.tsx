@@ -12,6 +12,7 @@ import {
   View, Text, ScrollView, StyleSheet, Dimensions,
   TouchableOpacity, NativeSyntheticEvent, NativeScrollEvent, Image
 } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Banner } from "../../../data/homeData";
 import { typography } from "../../../theme/typography";
@@ -29,7 +30,7 @@ interface BannerCarouselProps {
 
 export default function BannerCarousel({ banners, onPress }: BannerCarouselProps) {
   const { colors }          = useTheme();
-  const scrollRef           = useRef<ScrollView>(null);
+  const scrollRef           = useRef<ScrollViewInstance>(null);
   const [active, setActive] = useState(0);
 
   // Auto-scroll every 3 s

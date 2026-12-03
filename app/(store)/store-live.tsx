@@ -99,7 +99,6 @@ export default function StoreLiveScreen() {
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <StatusBar
         barStyle={isDark ? "light-content" : "dark-content"}
-        backgroundColor={colors.card}
       />
 
       {/* ── Header ── */}

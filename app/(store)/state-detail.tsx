@@ -213,7 +213,7 @@ export default function StateDetailScreen() {
     <Animated.View 
       style={[styles.root, { backgroundColor: colors.background, opacity: fadeAnim }]}
     >
-      <StatusBar barStyle="light-content" backgroundColor={HEADER_BG} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Menu drawer (Modal — doesn't affect layout) ── */}
       <MenuDrawer

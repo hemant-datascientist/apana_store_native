@@ -17,6 +17,7 @@ import React, { useState, useRef } from "react";
 import {
   View, ScrollView, StyleSheet, StatusBar, Alert, RefreshControl,
 } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter }    from "expo-router";
 import useTheme         from "../../theme/useTheme";
@@ -111,7 +112,7 @@ export default function HomeScreen() {
   });
 
   // Search-bar map button → full-screen Map screen (/map).
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   // Pull to refresh. The feeds load once and cache by location, so a shop that
   // listed something new never appeared until the app restarted. Clearing the
@@ -161,7 +162,7 @@ export default function HomeScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={heroBg} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Menu drawer (Modal — doesn't affect layout) ── */}
       <MenuDrawer

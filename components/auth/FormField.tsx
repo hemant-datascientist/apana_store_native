@@ -21,6 +21,7 @@
 
 import React, { RefObject } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { Ionicons }   from "@expo/vector-icons";
 import useTheme       from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
@@ -37,7 +38,7 @@ interface FormFieldProps {
   autoCorrect?:   boolean;
   returnKeyType?: "next" | "done" | "go";
   onSubmit?:      () => void;
-  inputRef?:      RefObject<TextInput | null>;
+  inputRef?:      RefObject<TextInputInstance | null>;
   autoFocus?:     boolean;
 }
 
@@ -74,7 +75,7 @@ export default function FormField({
         <Ionicons name={icon as any} size={18} color={colors.subText} />
 
         <TextInput
-          ref={inputRef as RefObject<TextInput>}
+          ref={inputRef as RefObject<TextInputInstance>}
           style={[styles.input, {
             color:      colors.text,
             fontFamily: typography.fontFamily.regular,

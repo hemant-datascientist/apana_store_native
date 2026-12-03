@@ -42,7 +42,7 @@ export default function BrandsScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       <SafeAreaView style={[styles.header, { backgroundColor: colors.primary }]} edges={["top"]}>
         <View style={styles.headerRow}>

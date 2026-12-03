@@ -89,7 +89,7 @@ export default function CategoryScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor={HEADER_BG} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Menu drawer (Modal — doesn't affect layout) ── */}
       <MenuDrawer

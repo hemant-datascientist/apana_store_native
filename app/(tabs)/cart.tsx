@@ -126,7 +126,7 @@ export default function CartScreen() {
   if (cart.length === 0 && hydrated) {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={["top", "bottom"]}>
-        <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.card} />
+        <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
         <View style={[styles.emptyHeader, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
           <CartHeader totalItems={0} onClear={() => {}} />
         </View>
@@ -139,7 +139,7 @@ export default function CartScreen() {
     // Hydrating — header only, no verdict either way.
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={["top", "bottom"]}>
-        <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.card} />
+        <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
         <View style={[styles.emptyHeader, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
           <CartHeader totalItems={0} onClear={() => {}} />
         </View>
@@ -149,7 +149,7 @@ export default function CartScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.card} />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
 
       <SafeAreaView style={[styles.header, { backgroundColor: colors.card, borderBottomColor: colors.border }]} edges={["top"]}>
         <CartHeader totalItems={totalItems} onClear={handleClearCart} />

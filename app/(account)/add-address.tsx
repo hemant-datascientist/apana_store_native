@@ -165,7 +165,7 @@ export default function AddAddressScreen() {
       style={[styles.root, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <StatusBar barStyle="light-content" backgroundColor={BRAND_BLUE} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <SafeAreaView style={styles.header} edges={["top"]}>

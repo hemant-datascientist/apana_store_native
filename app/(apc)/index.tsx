@@ -54,7 +54,7 @@ export default function ApcBrowserScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={ACCENT} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <SafeAreaView style={[styles.header, { backgroundColor: ACCENT }]} edges={["top"]}>

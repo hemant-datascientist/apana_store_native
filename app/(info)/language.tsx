@@ -68,7 +68,7 @@ export default function LanguageScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <SafeAreaView style={[styles.header, { backgroundColor: colors.primary }]} edges={["top"]}>

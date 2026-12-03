@@ -16,6 +16,7 @@ import React, { useRef, useEffect } from "react";
 import {
   View, TextInput, TouchableOpacity, StyleSheet,
 } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import useTheme from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
@@ -30,7 +31,7 @@ export default function SearchResultsHeader({
   query, onChangeQuery, onBack,
 }: SearchResultsHeaderProps) {
   const { colors } = useTheme();
-  const inputRef   = useRef<TextInput>(null);
+  const inputRef   = useRef<TextInputInstance>(null);
 
   // Focus the input only when arriving with a blank query.
   // Snapshot the initial query in a ref so we don't re-fire focus

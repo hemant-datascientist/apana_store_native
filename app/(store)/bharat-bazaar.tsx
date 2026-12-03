@@ -118,7 +118,7 @@ export default function BharatBazaarScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.card} />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
 
       {/* ── 1. PREMIUM STICKY NAVIGATION BAR ── */}
       <SafeAreaView style={[styles.navbar, { backgroundColor: colors.card, borderBottomColor: colors.border }]} edges={["top"]}>

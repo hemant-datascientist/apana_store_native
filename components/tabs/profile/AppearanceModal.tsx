@@ -123,7 +123,6 @@ export default function AppearanceModal({ visible, onClose }: AppearanceModalPro
     >
       <StatusBar
         barStyle={isDark ? "light-content" : "dark-content"}
-        backgroundColor="rgba(0,0,0,0.5)"
       />
 
       {/* Scrim */}

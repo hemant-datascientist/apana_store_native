@@ -155,7 +155,7 @@ export default function ScannerScreen() {
   if (!permission.granted) {
     return (
       <View style={[styles.permRoot, { backgroundColor: "#0A0A0A" }]}>
-        <StatusBar barStyle="light-content" backgroundColor="#0A0A0A" />
+        <StatusBar barStyle="light-content" />
         <SafeAreaView style={styles.permSafe}>
 
           <TouchableOpacity style={styles.backBtn} onPress={() => goBackOr()}>
@@ -218,7 +218,7 @@ export default function ScannerScreen() {
   // ── Main scanner UI ──────────────────────────────────────────
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Camera ── */}
       <CameraView

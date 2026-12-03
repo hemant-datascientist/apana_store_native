@@ -135,7 +135,7 @@ export default function MenuDrawer({ visible, onClose, onSelect }: MenuDrawerPro
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <StatusBar barStyle="light-content" backgroundColor="rgba(0,0,0,0.55)" />
+      <StatusBar barStyle="light-content" />
 
       {/* Scrim — tap anywhere outside the card to close */}
       <Animated.View style={[styles.overlay, { opacity: fadeAnim }]}>

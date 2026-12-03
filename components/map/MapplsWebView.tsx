@@ -56,7 +56,7 @@
 
 import React, {
   useRef, useState, useCallback, useEffect,
-  useMemo, forwardRef, useImperativeHandle,
+  useMemo, forwardRef, useImperativeHandle, type ComponentRef,
 } from "react";
 import {
   View, StyleSheet, ActivityIndicator,
@@ -832,7 +832,7 @@ const MapplsWebView = forwardRef<MapplsWebViewHandle, MapplsWebViewProps>(
     },
     ref,
   ) {
-    const webViewRef          = useRef<WebView>(null);
+    const webViewRef          = useRef<ComponentRef<typeof WebView>>(null);
     const [mapReady, setReady] = useState(false);
     const [hasErrored, setErr] = useState(false);
 
