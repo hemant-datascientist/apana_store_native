@@ -130,11 +130,20 @@ export default function OrderCard({ order, onTrack, onReorder, onRate, onMessage
           {order.needsPayment && onPay && (
             <TouchableOpacity onPress={() => onPay(order)} hitSlop={8}>
               <Text style={{ color: colors.primaryInk, fontFamily: typography.fontFamily.semiBold, fontSize: typography.size.xs }}>
-                Pay now
+                {order.payDueAt
+                  ? `Pay now · by ${new Date(order.payDueAt).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`
+                  : "Pay now"}
               </Text>
             </TouchableOpacity>
           )}
         </View>
+
+        {/* What the order waits for before the shop may start (0219). */}
+        {!!order.stageLine && (
+          <Text style={{ color: colors.subText, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }}>
+            {order.stageLine}
+          </Text>
+        )}
       </View>
 
       {/* The handover code, only while the goods are actually on their way.

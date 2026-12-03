@@ -112,7 +112,7 @@ export interface MenuOrder {
 export interface MenuCheckoutRequest {
   customerId: string; // phone in dev — the JWT sub once auth lands
   items: { menuItemId: string; qty: number }[];
-  paymentMode: "cod" | "mock_upi";
+  paymentMode: "online" | "mock_upi";
   fulfillment: "instant" | "scheduled" | "pickup";
   // A saved address row's id — the backend resolves and snapshots it
   // server-side (same as goods checkout). No current call site sets this

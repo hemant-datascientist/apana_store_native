@@ -12,6 +12,8 @@
 // than snapping the marker away on a blip.
 // ============================================================
 
+import type { PayStageInput } from "../lib/payStage";
+
 const API_MODE = process.env.EXPO_PUBLIC_API_MODE ?? "mock";
 const TOWER_IP = process.env.EXPO_PUBLIC_TOWER_IP ?? "10.153.78.94";
 const IS_LIVE = API_MODE === "local" || API_MODE === "prod";
@@ -48,6 +50,8 @@ export interface OrderTracking {
   trail: TrackPoint[];
   destination: { lat: number; lng: number } | null;
   shop?: { lat: number; lng: number; name: string | null } | null;
+  /** 0219 — where the order stands before the shop may start (lib/payStage). */
+  pay: PayStageInput;
 }
 
 interface WireTracking {
@@ -62,6 +66,11 @@ interface WireTracking {
   trail: TrackPoint[];
   destination: { lat: number; lng: number } | null;
   shop?: { lat: number; lng: number; name: string | null } | null;
+  payment_mode?: string;
+  payment_status?: string;
+  rider_search_until?: string | null;
+  payment_due_at?: string | null;
+  confirmed_at?: string | null;
 }
 
 // null in mock mode (no real partner) or on error — the caller decides how to
@@ -88,6 +97,14 @@ export async function fetchOrderTracking(orderId: string): Promise<OrderTracking
       trail: w.trail ?? [],
       destination: w.destination,
       shop: w.shop ?? null,
+      pay: {
+        status: w.status,
+        paymentMode: w.payment_mode ?? "cod",
+        paymentStatus: w.payment_status ?? "pending",
+        riderSearchUntil: w.rider_search_until ?? null,
+        paymentDueAt: w.payment_due_at ?? null,
+        confirmedAt: w.confirmed_at ?? null,
+      },
     };
   } catch {
     return null;

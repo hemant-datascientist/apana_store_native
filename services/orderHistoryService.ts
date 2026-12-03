@@ -14,6 +14,7 @@
 
 import { API_BASE_URL } from "./api/client";
 import type { Order, OrderItem, OrderMode, OrderStatus } from "../data/orderHistoryData";
+import { payStage, payStageLine } from "../lib/payStage";
 
 const API_MODE = process.env.EXPO_PUBLIC_API_MODE ?? "mock";
 export const ORDERS_LIVE = API_MODE === "local" || API_MODE === "prod";
@@ -43,6 +44,9 @@ interface WireOrder {
   delivery_address: Record<string, unknown> | null;
   handover_code: string | null;
   accept_deadline?: string | null;
+  rider_search_until?: string | null;
+  payment_due_at?: string | null;
+  confirmed_at?: string | null;
   close_reason?: string | null;
   unread_messages: number | null;
   items: WireItem[];
@@ -98,6 +102,16 @@ function addressLine(addr: Record<string, unknown> | null): string {
 }
 
 function toOrder(w: WireOrder): Order {
+  // One rule with the tracking screen (lib/payStage): "Pay now" only while the
+  // server would take the payment.
+  const stage = payStage({
+    status: w.status,
+    paymentMode: w.payment_mode,
+    paymentStatus: w.payment_status,
+    riderSearchUntil: w.rider_search_until ?? null,
+    paymentDueAt: w.payment_due_at ?? null,
+    confirmedAt: w.confirmed_at ?? null,
+  });
   const items: OrderItem[] = w.items.map((i) => ({
     name: i.name,
     qty: i.qty,
@@ -135,12 +149,13 @@ function toOrder(w: WireOrder): Order {
     // determine); 0 means it counted and none are waiting. Both leave the
     // badge off, but only the second is a claim.
     unreadMessages: w.unread_messages ?? undefined,
-    needsPayment: w.payment_mode !== "cod" && w.payment_status !== "paid"
-      && !["cancelled", "rejected", "delivered"].includes(w.status),
+    needsPayment: stage.kind === "pay_now",
+    payDueAt: stage.kind === "pay_now" ? stage.dueAt : undefined,
+    stageLine: payStageLine(stage, w.fulfillment === "pickup") ?? undefined,
     paymentMethod:
       w.payment_mode === "cod"
         ? (w.fulfillment === "pickup" ? "Pay at the shop" : "Cash on Delivery")
-        : w.payment_status === "paid" ? "Paid online" : "Online (unpaid)",
+        : w.payment_status === "paid" ? "Paid online" : "Online · pay after accept",
   };
 }
 

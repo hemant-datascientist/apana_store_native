@@ -54,7 +54,9 @@ export default function MenuStoreScreen() {
       const orders = await placeMenuOrder({
         customerId,
         items: basket.lines.map((l) => ({ menuItemId: l.dish.id, qty: l.qty })),
-        paymentMode: "cod",
+        // Food is paid online, and only once the kitchen accepts — never cash,
+        // never before (backend 0219): food is not cooked before it is paid for.
+        paymentMode: "online",
         fulfillment: "pickup",
       });
       setPlacing(false);
@@ -62,8 +64,13 @@ export default function MenuStoreScreen() {
       const first = orders[0];
       Alert.alert(
         "Order placed",
-        `${detail?.store.name ?? "The kitchen"} has your order.\n${first?.invoiceDisplay ?? ""}\nPay ₹${first?.total.toFixed(0) ?? "0"} on pickup.`,
-        [{ text: "OK" }],
+        `${detail?.store.name ?? "The kitchen"} has your order (${first?.invoiceDisplay ?? ""}). Nothing is charged yet.
+
+Once the kitchen accepts, pay ₹${first?.total.toFixed(0) ?? "0"} from My Orders within 5 minutes — it starts cooking after that.`,
+        [
+          { text: "Later", style: "cancel" },
+          { text: "My Orders", onPress: () => router.push("/order-history" as never) },
+        ],
       );
     } catch (e: unknown) {
       setPlacing(false);

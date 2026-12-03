@@ -60,6 +60,8 @@ import TrackingMapPlaceholder   from "../../components/order-tracking/TrackingMa
 import TrackingPartnerCard      from "../../components/order-tracking/TrackingPartnerCard";
 import TrackingEtaCard          from "../../components/order-tracking/TrackingEtaCard";
 import PickupStoreList          from "../../components/order-tracking/PickupStoreList";
+import PayStageCard             from "../../components/order-tracking/PayStageCard";
+import { payStage, payStageLine } from "../../lib/payStage";
 
 const ACTIVE_STEP = "track";
 
@@ -211,6 +213,9 @@ export default function OrderTrackingScreen() {
   // Real window when the backend could route it; null otherwise — never the old
   // constant. The card falls back to the status line, which is always true.
   const etaMinutes = isRealOrder ? (progress.eta?.min_minutes ?? null) : MOCK_ETA[mode].minutes;
+  // 0219 — before the order is confirmed, say what is being waited for. Without
+  // it an accepted order read "Preparing your order" while the shop may not start.
+  const stageLine = progress.pay ? payStageLine(payStage(progress.pay), isPickup) : null;
 
   const activeProgressIdx = useMemo(
     () => CHECKOUT_STEPS.findIndex(s => s.key === ACTIVE_STEP),
@@ -292,11 +297,22 @@ export default function OrderTrackingScreen() {
           mode={mode}
           minutes={etaMinutes}
           label={isRealOrder
-            ? (progress.eta ? `Arrives in ${progress.eta.min_minutes}–${progress.eta.max_minutes} min` : statusLabel(progress.status, mode === "pickup"))
+            ? (stageLine ?? (progress.eta ? `Arrives in ${progress.eta.min_minutes}–${progress.eta.max_minutes} min` : statusLabel(progress.status, mode === "pickup")))
             : MOCK_ETA[mode].label}
           orderId={orderId}
           total={totalAmt}
         />
+
+        {/* ── Pay after accept: waiting / Pay now with the time left ── */}
+        {isRealOrder && (
+          <PayStageCard
+            pay={progress.pay}
+            orderId={serverOrderId}
+            customerId={user?.phone ?? ""}
+            pickup={isPickup}
+            onChanged={progress.refresh}
+          />
+        )}
 
         {/* ── Live map ──
             customerLocation is the order's REAL drop. It used to be

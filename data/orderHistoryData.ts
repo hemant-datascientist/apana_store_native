@@ -72,8 +72,15 @@ export interface Order {
    * conversation nobody looked at. Only a real number renders a badge.
    */
   unreadMessages?: number;
-  /** Online order the customer has not paid yet, and still live — show "Pay now". */
+  /**
+   * Pay window open (backend 0219: shop and, for a delivery, a delivery partner
+   * accepted) — show "Pay now". False before that: the server would refuse.
+   */
   needsPayment?: boolean;
+  /** When the pay window closes (ms), while needsPayment. */
+  payDueAt?: number;
+  /** What the order is waiting for before the shop may start, in plain words. */
+  stageLine?: string;
 }
 
 // ── Status meta (label + theme key) ──────────────────────────

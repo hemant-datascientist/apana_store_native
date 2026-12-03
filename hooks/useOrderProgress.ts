@@ -24,6 +24,7 @@
 import { useEffect, useState } from "react";
 import { fetchOrderTracking } from "../services/trackingService";
 import { subscribeLive } from "../lib/realtime";
+import type { PayStageInput } from "../lib/payStage";
 
 const POLL_MS = 8_000;
 
@@ -55,6 +56,10 @@ export interface OrderProgress {
   destination: { lat: number; lng: number } | null;
   /** The shop's pin — where a pickup customer goes and the rider collects. */
   shop: { lat: number; lng: number; name: string | null } | null;
+  /** 0219 — pay-after-accept stage inputs; null while loading. */
+  pay: PayStageInput | null;
+  /** Read again now (after the customer pays). */
+  refresh: () => void;
 }
 
 // Order status → the delivery timeline's step key.
@@ -71,7 +76,8 @@ const STEP_FOR_STATUS: Record<string, string> = {
 };
 
 export function useOrderProgress(orderId: string | undefined): OrderProgress {
-  const [state, setState] = useState<OrderProgress>({
+  const [tick, setTick] = useState(0);
+  const [state, setState] = useState<Omit<OrderProgress, "refresh">>({
     status: null,
     partnerName: null,
     partnerPhone: null,
@@ -80,6 +86,7 @@ export function useOrderProgress(orderId: string | undefined): OrderProgress {
     eta: null,
     destination: null,
     shop: null,
+    pay: null,
   });
 
   useEffect(() => {
@@ -99,6 +106,7 @@ export function useOrderProgress(orderId: string | undefined): OrderProgress {
           eta: t.eta,
           destination: t.destination,
           shop: t.shop ?? null,
+          pay: t.pay,
         });
       }
     };
@@ -113,9 +121,9 @@ export function useOrderProgress(orderId: string | undefined): OrderProgress {
       clearInterval(id);
       stopLive();
     };
-  }, [orderId]);
+  }, [orderId, tick]);
 
-  return state;
+  return { ...state, refresh: () => setTick((n) => n + 1) };
 }
 
 // Customer-facing label for a status. Plain words a shopper understands, and

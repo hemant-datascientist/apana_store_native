@@ -11,7 +11,9 @@
 //   Order total summary card
 //   Payment method selector (radio list)
 //   Security assurance strip
-//   "Pay ₹X" sticky CTA → calls placeOrder() → navigates to:
+//   "Place order" sticky CTA → calls placeOrder() — NOTHING is charged here
+//   (backend 0219: the customer pays once the shop, and for a delivery a
+//   delivery partner, has accepted; tracking shows "Pay now" then) → navigates to:
 //     /order-tracking (all modes — pickup gets reorderable store
 //     list with per-store QR buttons, delivery/ride gets sticky
 //     combined-QR bar)
@@ -41,8 +43,6 @@ import { useLocation }       from "../../context/LocationContext";
 import {
   fetchBasketFees, placeOrder, PlaceOrderRequest, StoreOrderInput, StoreOrderResult, StockShortError,
 } from "../../services/checkoutService";
-import { payForOrder } from "../../services/paymentsService";
-import { useRazorpay } from "../../hooks/useRazorpay";
 
 import CheckoutPaymentSelector from "../../components/checkout/CheckoutPaymentSelector";
 import { offerStockShort } from "../../lib/stockShort";
@@ -138,7 +138,6 @@ export default function CheckoutPaymentScreen() {
   const isCod = selectedPayment.type === "cod";
   const [placing,  setPlacing]  = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
-  const { collect, sheet: razorpaySheet } = useRazorpay(user?.phone ?? undefined);
 
   // ── Progress step ─────────────────────────────────────────────
   const activeProgressIdx = useMemo(
@@ -181,8 +180,8 @@ export default function CheckoutPaymentScreen() {
         note,
         // §13 keys orders on the phone; there is no customer FK yet.
         customerId: user?.phone ?? null,
-        // Cash settles on delivery; every other method is an online payment the
-        // server will not treat as paid until a signature verifies.
+        // Cash settles on delivery; every other method is an online payment,
+        // collected later from the tracking screen once everyone has accepted.
         paymentMode: paysLater ? "cod" : "online",
       };
 
@@ -193,28 +192,10 @@ export default function CheckoutPaymentScreen() {
         return;
       }
 
-      // The order exists but is UNPAID. Collect the money before calling this
-      // done — navigating first would show the customer a confirmed order the
-      // shop has not been paid for.
-      if (!paysLater) {
-        try {
-          // MUST be the real backend id — the payment module looks the order
-          // up by primary key (WHERE id = ... AND customer_id = ...), and
-          // res.orderId is the display invoice, which matches no row. The
-          // idempotency key is derived from the same real id, so a retry
-          // reuses the same attempt rather than opening a second one.
-          // A multi-shop basket is one payment for every shop (server-side).
-          await payForOrder(res.serverOrderId, user?.phone ?? "", `order-${res.serverOrderId}`, collect);
-        } catch (payErr: any) {
-          // The order stands, unpaid — deleting it would lose a basket the
-          // customer may still want to pay for. Say what happened and let them
-          // retry from their orders.
-          setPayError(
-            `${payErr?.message ?? "Payment failed."} Your order was created but is not paid yet — you can retry from My Orders.`,
-          );
-          return;
-        }
-      }
+      // 🔴 No payment here (0219). The server refuses one until the shop — and for
+      // a delivery, a delivery partner — has accepted: a customer must never pay
+      // for an order nobody can fulfil (the magicpin failure). The tracking
+      // screen opens "Pay now" with the time left once it is the customer's turn.
 
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
@@ -247,7 +228,6 @@ export default function CheckoutPaymentScreen() {
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.card} />
-      {razorpaySheet}
 
       {/* ── Header ── */}
       <SafeAreaView style={[styles.header, { backgroundColor: colors.card, borderBottomColor: colors.border }]} edges={["top"]}>
@@ -395,6 +375,18 @@ export default function CheckoutPaymentScreen() {
           </View>
         )}
 
+        {/* ── When the money is taken (0219) ── */}
+        {!isCod && (
+          <View style={[styles.codStrip, { backgroundColor: colors.primary + "12", borderColor: colors.primary + "40" }]}>
+            <Ionicons name="hourglass-outline" size={18} color={colors.primaryInk} />
+            <Text style={[styles.codSub, { flex: 1, color: colors.text, fontFamily: typography.fontFamily.regular, fontSize: typography.size.xs }]}>
+              {mode === "delivery"
+                ? "Nothing is charged now. You pay once the shop and a delivery partner accept your order — you'll have 5 minutes."
+                : "Nothing is charged now. You pay once the shop accepts your order — you'll have 5 minutes."}
+            </Text>
+          </View>
+        )}
+
         {/* ── Security assurance ── only for an online payment: with cash these were claims
              about a card gateway the order never touches. */}
         {!isCod ? <View style={[styles.securityCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -430,7 +422,7 @@ export default function CheckoutPaymentScreen() {
               via {selectedPayment.label}
             </Text>
             <Text style={[styles.ctaAmount, { fontFamily: typography.fontFamily.bold, fontSize: typography.size.lg }]}>
-              {isCod ? "₹" + total.toFixed(2) + (mode === "delivery" ? " COD" : "") : "Pay ₹" + total.toFixed(2)}
+              {"₹" + total.toFixed(2) + (isCod ? (mode === "delivery" ? " COD" : "") : " · pay after accept")}
             </Text>
           </View>
 
@@ -466,7 +458,7 @@ export default function CheckoutPaymentScreen() {
                 : <Ionicons name={isCod ? "cash-outline" : "lock-closed-outline"} size={18} color="#fff" />
               }
               <Text style={[styles.ctaBtnText, { fontFamily: typography.fontFamily.bold, fontSize: typography.size.sm }]}>
-                {placing ? "Placing…" : isCod ? (mode === "delivery" ? "Place (COD)" : "Place Order") : "Pay Now"}
+                {placing ? "Placing…" : isCod && mode === "delivery" ? "Place (COD)" : "Place Order"}
               </Text>
             </TouchableOpacity>
           </View>
