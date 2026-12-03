@@ -126,7 +126,7 @@ export function toCardData(s: BucketStore): StoreCardData {
     bgColor: bg,
     icon: st?.icon ?? FALLBACK.icon,
     city: s.city,
-    verificationPending: s.verification_pending ?? false,
+    verificationPending: s.verification_pending, // absent stays absent (no false "Verified")
     isOpen: s.is_open ?? true,
     closedLabel: s.closed_label ?? null,
     freeDeliveryAbove: s.free_delivery_above_cents == null ? null : s.free_delivery_above_cents / 100,

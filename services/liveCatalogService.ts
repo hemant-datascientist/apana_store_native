@@ -580,7 +580,7 @@ export interface StoreMeta {
   businessHours: BusinessHours | null;
   /** The shop's free-delivery amount (0162), ₹: 0 = always free, null = the customer pays. */
   freeDeliveryAbove: number | null;
-  verificationPending: boolean;
+  verificationPending: boolean | undefined;
 }
 interface WireStoreMeta {
   id: string;
@@ -640,7 +640,8 @@ export async function fetchStoreMeta(storeId: string): Promise<StoreMeta | null>
       coverUrl: resolveImage(w.cover_url ?? undefined),
       gallery: (w.gallery ?? []).map(resolveImage).filter((u): u is string => u != null),
       businessHours: w.business_hours ?? null,
-      verificationPending: w.verification_pending ?? false,
+      // Absent stays absent: a default of false would now show a "Verified" badge.
+      verificationPending: w.verification_pending,
       freeDeliveryAbove: w.free_delivery_above_cents == null ? null : w.free_delivery_above_cents / 100,
     };
   } catch {
