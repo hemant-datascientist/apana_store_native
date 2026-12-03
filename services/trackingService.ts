@@ -72,6 +72,7 @@ interface WireTracking {
   payment_due_at?: string | null;
   confirmed_at?: string | null;
   total_cents?: number;
+  refund?: { amount_cents: number; refunded_at: string } | null;
 }
 
 // null in mock mode (no real partner) or on error — the caller decides how to
@@ -106,6 +107,7 @@ export async function fetchOrderTracking(orderId: string): Promise<OrderTracking
         paymentDueAt: w.payment_due_at ?? null,
         confirmedAt: w.confirmed_at ?? null,
         totalCents: w.total_cents,
+        refund: w.refund ?? null,
       },
     };
   } catch {

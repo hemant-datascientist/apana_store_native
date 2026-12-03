@@ -3,8 +3,8 @@
 //
 // Before the order is confirmed, this card says what is being waited for, and
 // when it is the customer's turn, opens the payment with the time left to pay.
-// Nothing renders once the order is confirmed: from then on the normal tracking
-// card tells the story.
+// Once nothing is waited for, it says what happened to the money instead
+// (refunded with amount + date, or nothing charged), or renders nothing.
 // ============================================================
 
 import React, { useEffect, useState } from "react";
@@ -14,6 +14,7 @@ import { Ionicons } from "@expo/vector-icons";
 import useTheme from "../../theme/useTheme";
 import { typography } from "../../theme/typography";
 import { countdown, payStage, payStageLine, type PayStageInput } from "../../lib/payStage";
+import { refundLine } from "../../lib/refundLine";
 import { payForOrder } from "../../services/paymentsService";
 import { useRazorpay } from "../../hooks/useRazorpay";
 
@@ -44,6 +45,22 @@ export default function PayStageCard({ pay, orderId, customerId, pickup, onChang
   }, [isPayNow]);
 
   const line = stage ? payStageLine(stage, pickup) : null;
+  // Same wording as the order card: one rule for what the customer is told about money.
+  const money = pay && pay.totalCents != null
+    ? refundLine({ status: pay.status, paymentMode: pay.paymentMode, paymentStatus: pay.paymentStatus, totalCents: pay.totalCents, refund: pay.refund ?? null })
+    : null;
+  if (!line && money) {
+    return (
+      <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={styles.row}>
+          <Ionicons name="cash-outline" size={20} color={colors.primaryInk} />
+          <Text style={[styles.line, { color: colors.text, fontFamily: typography.fontFamily.medium, fontSize: typography.size.sm }]}>
+            {money}
+          </Text>
+        </View>
+      </View>
+    );
+  }
   if (!stage || !line) return null;
 
   async function handlePay() {

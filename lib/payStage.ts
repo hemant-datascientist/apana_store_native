@@ -20,6 +20,8 @@ export interface PayStageInput {
   confirmedAt: string | null;
   /** What the customer pays now (paise). It can change after checkout when an ONDC partner carries it. */
   totalCents?: number;
+  /** Money given back on this order (drill 6), when the server sent it. */
+  refund?: { amount_cents: number; refunded_at: string } | null;
 }
 
 export type PayStage =
