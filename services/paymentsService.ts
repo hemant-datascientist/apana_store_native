@@ -14,6 +14,7 @@
 // for, standing in for Razorpay's servers rather than for the shopper.
 // ============================================================
 
+import * as WebBrowser from "expo-web-browser";
 import { getAuthToken } from "./api/client";
 
 const API_MODE = process.env.EXPO_PUBLIC_API_MODE ?? "mock";
@@ -36,6 +37,30 @@ export interface PaymentIntent {
   currency: string;
   /** False for the mock. Never present a mock payment as a real charge. */
   is_live: boolean;
+  /** PhonePe: the payment page to open. Null for sheet-based providers. */
+  redirect_url?: string | null;
+  /** "status" = PhonePe: after the page closes, the SERVER asks PhonePe (POST /payments/confirm). */
+  confirm_by?: "signature" | "status";
+}
+
+/** Where PhonePe sends the customer back (PHONEPE_REDIRECT_URL on the server must match). */
+const PHONEPE_RETURN = "apanastore://payment-return";
+/** After the page closes PhonePe may need a moment to settle: ask this many times, this far apart. */
+const CONFIRM_TRIES = 8;
+const CONFIRM_GAP_MS = 2_500;
+
+// PhonePe: open its page, then ask OUR server, which asks PhonePe. Coming back to
+// the app proves nothing on its own (anyone can open the return link).
+async function payWithPhonePe(intent: PaymentIntent): Promise<boolean> {
+  await WebBrowser.openAuthSessionAsync(intent.redirect_url!, PHONEPE_RETURN);
+  for (let i = 0; i < CONFIRM_TRIES; i++) {
+    const r = await post<{ state: "paid" | "pending" | "failed" }>("/payments/confirm", { provider_order_id: intent.provider_order_id });
+    if (r.state === "paid") return true;
+    if (r.state === "failed") return false;
+    await new Promise((res) => setTimeout(res, CONFIRM_GAP_MS));
+  }
+  // Still pending: the webhook settles it. Say so instead of calling it failed.
+  throw new Error("PhonePe has not confirmed the payment yet. If money left your account, your order updates in a minute.");
 }
 
 async function post<T>(path: string, body: unknown, headers: Record<string, string> = {}): Promise<T> {
@@ -121,6 +146,11 @@ export async function payForOrder(
   collect?: (intent: PaymentIntent) => Promise<{ provider_order_id: string; provider_payment_id: string; signature: string }>,
 ): Promise<{ paid: boolean; isLive: boolean }> {
   const intent = await initPayment(orderId, customerId, idempotencyKey);
+
+  // PhonePe (sandbox or live): its own page, then the server's confirmation.
+  if (intent.confirm_by === "status" && intent.redirect_url) {
+    return { paid: await payWithPhonePe(intent), isLive: intent.is_live };
+  }
 
   if (intent.is_live) {
     // Without a sheet to show, say so plainly rather than silently reporting a
