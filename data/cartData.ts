@@ -46,6 +46,9 @@ export interface CartItem {
   stepMeasure?: number | null;
   // Resolved product image, when the listing has one (falls back to icon/bg).
   image?: string | null;
+  // 0233 — the shop installs it free after delivery; shown on the line. The
+  // server re-reads the product at checkout, so this is only what the customer sees.
+  freeInstallation?: boolean;
 
   name:  string;
   unit:  string;     // display unit e.g. "1 kg", "500 ml"

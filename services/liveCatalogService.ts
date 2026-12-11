@@ -111,6 +111,8 @@ export interface LiveProduct {
   sponsored: boolean;
   /** Where a tap on it is reported (it may cost the shop). null = not promoted. */
   promotionId: string | null;
+  /** 0233 — the shop installs it free after delivery (AC, washing machine, furniture). */
+  freeInstallation: boolean;
 }
 
 // ── Product detail (SmartConsumer-style) ──────────────────────
@@ -219,6 +221,7 @@ interface WireProduct {
   /** 0147 — a paid promoted listing (shown first, labelled Sponsored). */
   sponsored?: boolean;
   promotion_id?: string;
+  free_installation?: boolean;
   brand: string | null;
   price_cents: number;
   mrp_cents: number | null;
@@ -363,6 +366,7 @@ function toLiveProduct(w: WireProduct): LiveProduct {
       .map(toVariant),
     sponsored: w.sponsored === true,
     promotionId: w.promotion_id ?? null,
+    freeInstallation: w.free_installation === true,
     store: {
       id: w.store.id,
       name: w.store.name,

@@ -30,6 +30,7 @@ interface WireItem {
   measure_kind: "count" | "weight" | "volume" | "piece";
   unit_price_cents: number;
   line_total_cents: number;
+  free_installation?: boolean;
 }
 
 interface WireOrder {
@@ -51,8 +52,23 @@ interface WireOrder {
   close_reason?: string | null;
   refund?: { amount_cents: number; refunded_at: string } | null;
   unread_messages: number | null;
+  installation_at?: string | null;
   items: WireItem[];
   created_at: string;
+}
+
+/** 0233 — what the customer reads about free installation; undefined when nothing on the order has it. */
+function installationLine(w: WireOrder): string | undefined {
+  if (!w.items.some((i) => i.free_installation === true)) return undefined;
+  if (w.status === "cancelled" || w.status === "rejected") return undefined;
+  if (w.installation_at) {
+    const at = new Date(w.installation_at);
+    const when = `${at.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}, ${at.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`;
+    return `Free installation visit: ${when}`;
+  }
+  return w.status === "delivered"
+    ? "Free installation: the shop will book a visit"
+    : "Comes with free installation after delivery";
 }
 
 /**
@@ -154,6 +170,7 @@ function toOrder(w: WireOrder): Order {
     needsPayment: stage.kind === "pay_now",
     payDueAt: stage.kind === "pay_now" ? stage.dueAt : undefined,
     stageLine: payStageLine(stage, w.fulfillment === "pickup") ?? undefined,
+    installationLine: installationLine(w),
     moneyLine: refundLine({
       status: w.status, paymentMode: w.payment_mode, paymentStatus: w.payment_status,
       totalCents: w.total_cents, refund: w.refund ?? null,

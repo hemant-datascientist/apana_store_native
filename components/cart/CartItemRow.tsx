@@ -77,6 +77,12 @@ export default function CartItemRow({ item, storeId, isLast, unlocked, onUpdateQ
             </Text>
           </View>
         )}
+        {/* 0233 — free installation after delivery: the shop's promise, never a charge. */}
+        {item.freeInstallation ? (
+          <Text style={{ color: colors.success, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs }}>
+            Free installation
+          </Text>
+        ) : null}
         {onDeal ? (
           <>
             <View style={styles.priceRow}>

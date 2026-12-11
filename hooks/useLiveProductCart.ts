@@ -27,6 +27,7 @@ export function useLiveProductCart() {
           maxQty: orderCeiling(p), image: p.image, name: p.name, unit: p.unit,
           price: p.price, qty: 1, icon: "pricetag-outline", bg: tint.bg,
           floorPrice: p.dealPrice ?? undefined,
+          freeInstallation: p.freeInstallation,
         },
       });
     },

@@ -172,6 +172,13 @@ export default function OrderCard({ order, onTrack, onReorder, onRate, onMessage
         </Text>
       ) : null}
 
+      {/* 0233 — free installation: promised, or the visit the shop booked. */}
+      {order.installationLine ? (
+        <Text style={{ color: colors.success, fontFamily: typography.fontFamily.medium, fontSize: typography.size.xs, marginHorizontal: 14, marginBottom: 8 }}>
+          {order.installationLine}
+        </Text>
+      ) : null}
+
       {/* ── Action row ── */}
       <View style={[styles.actionRow, { borderTopColor: colors.border }]}>
         {/* Address chip — its own line; none for pickup (it was a pin with nothing beside it) */}

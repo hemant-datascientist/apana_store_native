@@ -185,6 +185,7 @@ export default function LiveProductDetailScreen() {
         // Stop-loss floor travels with the line so the cart can show the
         // unlock nudge; the server still decides what is actually charged.
         floorPrice: chosen?.dealPrice ?? p.dealPrice ?? undefined,
+        freeInstallation: p.freeInstallation,
       },
     });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -244,6 +245,16 @@ export default function LiveProductDetailScreen() {
             <Text style={[styles.labelLine, { color: colors.subText, fontFamily: typography.fontFamily.medium }]}>
               {detail.labelOwner === "own" ? `${p.store.name}'s own label` : `Made by ${p.store.name}`}
             </Text>
+          ) : null}
+
+          {/* 0233 — the shop's promise; never a charge. */}
+          {p.freeInstallation ? (
+            <View style={styles.installRow}>
+              <Ionicons name="construct-outline" size={16} color={colors.success} />
+              <Text style={[styles.labelLine, { color: colors.success, fontFamily: typography.fontFamily.semiBold }]}>
+                Free installation by the shop after delivery
+              </Text>
+            </View>
           ) : null}
 
           {/* ── Price row — follows the selected SKU ── */}
@@ -392,6 +403,7 @@ const styles = StyleSheet.create({
   vegDot: { width: 7, height: 7, borderRadius: 4 },
   availLine: { fontSize: typography.size.sm, marginTop: 8 },
   labelLine: { fontSize: typography.size.sm, marginTop: 4 },
+  installRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },
   sellerRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 6 },
   sellerName: { fontSize: typography.size.sm, flexShrink: 1 },
   sellerState: { fontSize: typography.size.xs },

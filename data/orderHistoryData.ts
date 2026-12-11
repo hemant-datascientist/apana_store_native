@@ -83,6 +83,8 @@ export interface Order {
   stageLine?: string;
   /** What happened to the money: refunded (amount + date), on its way, or nothing charged. */
   moneyLine?: string;
+  /** 0233 — free installation on this order: promised, or the visit the shop booked. */
+  installationLine?: string;
 }
 
 // ── Status meta (label + theme key) ──────────────────────────
