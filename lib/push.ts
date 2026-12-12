@@ -40,10 +40,14 @@ const CHANNEL_ID = "orders_ring";
 let handlerSet = false;
 
 /** The Expo push token for this install. Throws without an EAS projectId. */
-async function expoToken(N: typeof import("expo-notifications")): Promise<string> {
+async function expoToken(
+  N: typeof import("expo-notifications"),
+  device?: import("expo-notifications").DevicePushToken,
+): Promise<string> {
   const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
   if (!projectId) throw new Error("no EAS projectId in app.json — run `eas init`");
-  return (await N.getExpoPushTokenAsync({ projectId })).data;
+  // Given a device token, Expo skips its own native fetch (see the listener).
+  return (await N.getExpoPushTokenAsync({ projectId, devicePushToken: device })).data;
 }
 
 /**
@@ -100,7 +104,18 @@ export function startPush(
   // Push must never be able to take the app down: a listener that cannot be added is a push that does
   // not work, not a crash.
   try {
-    subs.push(N.addPushTokenListener(() => { void expoToken(N).then(send).catch(() => {}); }));
+    // 🔴 FETCHING THE DEVICE TOKEN FIRES THIS LISTENER (expo-notifications calls
+    // onNewToken on every fetch). Re-asking with a plain expoToken(N) fetched it
+    // again, so it looped forever: an exp.host call and a token POST each turn,
+    // until the app ran out of memory (phone test 2026-12-12). So: use the token
+    // the event carries, and ignore one already handled.
+    let lastDevice: string | null = null;
+    subs.push(N.addPushTokenListener((device) => {
+      const key = String(device.data);
+      if (key === lastDevice) return;
+      lastDevice = key;
+      void expoToken(N, device).then(send).catch(() => {});
+    }));
     subs.push(N.addNotificationResponseReceivedListener((r) => {
       onOpen((r.notification.request.content.data ?? {}) as Record<string, unknown>);
     }));
