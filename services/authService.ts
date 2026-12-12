@@ -146,6 +146,8 @@ export async function verifyOtp(identifier: string, otp: string): Promise<Verify
     // First-touch context. The server records it once, on the row it creates
     // for a new customer, and later logins never overwrite it.
     signup_platform: signupPlatform(),
+    // The OTP screen is reached only from login / create-account, which show <AuthTerms />.
+    terms_accepted: true,
     ...(point ? { lat: point.lat, lng: point.lng } : {}),
   });
   if (!body.token) throw new Error("Could not sign in. Please try again.");
