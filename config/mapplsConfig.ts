@@ -9,10 +9,10 @@
 //   2. Create a new project → copy the three values below.
 //
 // SECURITY NOTE:
-//   REST_KEY is embedded in the Map JS SDK URL (unavoidable for
-//   client-side map rendering). CLIENT_SECRET must NEVER be
-//   shipped in a production build — move OAuth token exchange
-//   to your backend when you wire the real API.
+//   Only the REST key ships: the Map JS SDK URL needs it (unavoidable
+//   for client-side map rendering). Search and reverse geocoding go
+//   through the backend (services/mapplsService.ts), which holds the
+//   OAuth client id/secret — the app has neither.
 //
 // Defaults (Pune) — used as map centre before GPS fix is obtained.
 // ============================================================
@@ -20,24 +20,14 @@
 // ── Mappls API credentials ────────────────────────────────────
 // From the app's .env (gitignored), never written in source: the keys used to sit here and
 // so went to GitHub. ⚠ EXPO_PUBLIC_* values are still baked into the APK — anyone can pull
-// them out of an installed app. The client SECRET belongs on the backend (getToken).
+// them out of an installed app, so only the REST key the map SDK needs is read here.
 export const MAPPLS_REST_KEY      = process.env.EXPO_PUBLIC_MAPPLS_REST_KEY ?? "";
-export const MAPPLS_CLIENT_ID     = process.env.EXPO_PUBLIC_MAPPLS_CLIENT_ID ?? "";
-export const MAPPLS_CLIENT_SECRET = process.env.EXPO_PUBLIC_MAPPLS_CLIENT_SECRET ?? "";
 
 // ── Default map centre (Pune, Maharashtra) ────────────────────
 // Overridden by the user's real GPS location once permission is granted.
 export const DEFAULT_LAT  = 18.5204;
 export const DEFAULT_LNG  = 73.8567;
 export const DEFAULT_ZOOM = 13;
-
-// ── API base URLs ─────────────────────────────────────────────
-export const MAPPLS_TOKEN_URL      = "https://outpost.mappls.com/api/security/oauth/token";
-export const MAPPLS_AUTOSUGGEST_URL= "https://atlas.mappls.com/api/places/search/json";
-export const MAPPLS_NEARBY_URL     = "https://atlas.mappls.com/api/places/nearby/json";
-export const MAPPLS_GEOCODE_URL    = "https://atlas.mappls.com/api/places/geocode";
-export const MAPPLS_REV_GEOCODE_URL= `https://apis.mappls.com/advancedmaps/v1/${MAPPLS_REST_KEY}/rev_geocode`;
-export const MAPPLS_ROUTE_URL      = "https://routable.mappls.com/lifeapi/routing/v1/route";
 
 // ── Map JS SDK CDN URLs (loaded inside the WebView) ──────────
 // NOTE: only `v` (version) and `layer` (vector|raster) are
